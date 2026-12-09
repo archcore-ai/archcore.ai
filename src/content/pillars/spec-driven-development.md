@@ -105,13 +105,13 @@ Archcore computes the document package from the requested change and the existin
 | One capability or API boundary | A spec and an implementation plan |
 | Initiative spanning capabilities | An umbrella PRD, specs for the capabilities, and a plan |
 
-Ask the agent to plan the work in plain language. It checks what is already recorded before deciding which documents are missing. For an explicit SDD path:
+Ask the agent to plan the work in plain language. It checks what is already recorded before deciding which documents are missing. The command takes the same free text:
 
 ```bash
-/archcore:plan sdd auth redesign
+/archcore:plan auth redesign
 ```
 
-The first word after the command can name a mode: `sdd`, `sources`, `iso`, or `research`. Use `sources` for market research, `iso` for the ISO requirements workflow, and `research` for a technical investigation. See the [planning reference](https://docs.archcore.ai/guides/commands/) for their scope.
+The command has no modes. A document type as the first word asks for that type, so `/archcore:plan research <topic>` produces a `research` document. The former words `sources` and `iso` still work, and since plugin v0.16.0 both land in a PRD. `sources` fills its Stakeholders and Operational Concept sections. `iso` fills its Constraints and Compliance section and adds a spec per capability. A spec can record its kind of boundary in a `surface` field: `behavior`, `interface`, `schema`, `protocol`, or `runtime`. See the [planning reference](https://docs.archcore.ai/guides/commands/) for the routes.
 
 ## Keeping specs connected after the merge
 

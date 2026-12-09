@@ -89,7 +89,7 @@ For an explicit SDD path, use:
 /archcore:plan sdd payments webhook
 ```
 
-Two other tracks exist for different requirement sources: a market discovery cascade (MRD → BRD → URD) and the ISO 29148 cascade (BRS → StRS → SyRS → SRS) for regulated work. [Spec-driven development](/spec-driven-development/) covers the practice and why the spec has to survive the merge.
+Market research and regulated work no longer run as separate cascades (plugin v0.16.0). A market question becomes a `research` document. Business and user sources fill the PRD's Stakeholders and Operational Concept sections. A traceability or compliance obligation fills its Constraints and Compliance section and gets a spec per capability. The MRD, BRD, URD, BRS, StRS, SyRS, and SRS types still exist, and the plugin creates one only when you ask for that type by name. [Spec-driven development](/spec-driven-development/) covers the practice and why the spec has to survive the merge.
 
 ## Automatic context and hooks
 
