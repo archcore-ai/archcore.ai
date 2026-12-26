@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 
-const LAST_UPDATED = "August 17, 2026";
+const LAST_UPDATED = "December 26, 2026";
 const CONTACT_EMAIL = "archcore-ai@proton.me";
 
 export function PrivacyPage() {
@@ -120,18 +120,30 @@ export function PrivacyPage() {
               </li>
               <li>
                 <span className="text-foreground">
-                  There is no switch that turns updating off.
+                  Turning automatic updates off.
                 </span>{" "}
-                Unattended update has no opt-out variable and no setting in{" "}
+                In versions after 0.17.1, set{" "}
+                <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
+                  ARCHCORE_NO_AUTO_UPDATE=1
+                </code>{" "}
+                in the environment your coding agent passes to{" "}
+                <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
+                  archcore mcp
+                </code>
+                . You can still update by typing{" "}
+                <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
+                  archcore update
+                </code>
+                . There is no setting in{" "}
                 <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
                   .archcore/settings.json
                 </code>
                 , because replacing a binary is machine-wide and a per-project
-                file cannot govern it. If a machine must not update itself,
-                install the binary into a directory its user cannot write — a
-                root-owned location is the supported answer, and every attempt
-                then stops before it downloads anything. Builds you compile
-                yourself, forks, and CI runners never self-update at all.
+                file cannot govern it. If a whole machine must not update
+                itself, install the binary into a directory its user cannot
+                write, such as a root-owned location; every attempt then stops
+                before it downloads anything. Builds you compile yourself,
+                forks, and CI runners never self-update at all.
               </li>
               <li>
                 <span className="text-foreground">Update analytics.</span> The
