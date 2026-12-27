@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 
-const LAST_UPDATED = "December 26, 2026";
+const LAST_UPDATED = "December 27, 2026";
 const CONTACT_EMAIL = "archcore-ai@proton.me";
 
 export function PrivacyPage() {
@@ -122,7 +122,7 @@ export function PrivacyPage() {
                 <span className="text-foreground">
                   Turning automatic updates off.
                 </span>{" "}
-                In versions after 0.17.1, set{" "}
+                In versions after 0.17.2, set{" "}
                 <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
                   ARCHCORE_NO_AUTO_UPDATE=1
                 </code>{" "}
