@@ -1,0 +1,6 @@
+Contact: https://github.com/archcore-ai/archcore/security/advisories/new
+Contact: mailto:archcore-ai@proton.me
+Expires: 2027-12-27T00:00:00Z
+Preferred-Languages: en, ru
+Canonical: https://archcore.ai/.well-known/security.txt
+Policy: https://archcore.ai/security/

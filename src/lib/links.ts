@@ -23,6 +23,7 @@ export const INTERNAL_LINKS = {
   cli: "/cli/",
   howToUse: "/how-to-use/",
   privacy: "/privacy/",
+  security: "/security/",
   blog: "/blog/",
   learn: "/learn/",
   integrations: "/integrations/",

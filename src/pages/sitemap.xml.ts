@@ -8,6 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
     "/cli/",
     "/how-to-use/",
     "/privacy/",
+    "/security/",
     "/blog/",
     "/learn/",
     "/integrations/",

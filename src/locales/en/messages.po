@@ -347,7 +347,7 @@ msgstr "Agent"
 #~ msgid "Agent walks <0>list_documents</0> + <1>list_relations</1> and reports findings."
 #~ msgstr "Agent walks <0>list_documents</0> + <1>list_relations</1> and reports findings."
 
-#: src/data/product-copy.ts:43
+#: src/data/product-copy.ts:48
 msgid "Agents access project context through MCP. Supported hosts also receive context through hooks."
 msgstr "Agents access project context through MCP. Supported hosts also receive context through hooks."
 
@@ -394,6 +394,10 @@ msgstr "Already have a CLAUDE.md, AGENTS.md, or rule files? Run <0>/archcore:ini
 #: src/content/how-to-use/cases.tsx:44
 #~ msgid "An ADR lands in <0>.archcore/</0>, versioned with your code and reviewable in the pull request. Every session after this one reads it, in whichever agent you open next."
 #~ msgstr "An ADR lands in <0>.archcore/</0>, versioned with your code and reviewable in the pull request. Every session after this one reads it, in whichever agent you open next."
+
+#: src/components/pages/security.tsx:162
+msgid "An event carries the version, the platform, the update result, and a random install ID. It carries no document content, file path, or repository name. The install script sends a similar event. The <0>privacy policy</0> lists every field. Your coding agent makes its own connections, and its own policy covers them."
+msgstr "An event carries the version, the platform, the update result, and a random install ID. It carries no document content, file path, or repository name. The install script sends a similar event. The <0>privacy policy</0> lists every field. Your coding agent makes its own connections, and its own policy covers them."
 
 #: src/content/how-to-use/cases.tsx:100
 #~ msgid "An offer to keep going: the team rule that follows from the decision, and a migration guide."
@@ -444,6 +448,10 @@ msgstr "archcore init creates .archcore/ for project documents and configuration
 #: src/components/sections/cli-showcase-section.tsx:24
 #~ msgid "archcore init creating .archcore/ in a project"
 #~ msgstr "archcore init creating .archcore/ in a project"
+
+#: src/components/pages/security.tsx:36
+msgid "Archcore installs a binary on your machine. You should not have to take our word for what is in it. This page shows how to check where the binary came from, what it connects to, and how to turn that off."
+msgstr "Archcore installs a binary on your machine. You should not have to take our word for what is in it. This page shows how to check where the binary came from, what it connects to, and how to turn that off."
 
 #: src/data/product-copy.ts:4
 msgid "Archcore is a git-native context layer for AI coding agents."
@@ -741,6 +749,10 @@ msgstr "Check the hooks feature in your Codex settings. MCP and skills work inde
 #: src/content/how-to-use/quick-start.tsx:154
 #~ msgid "Check what was created."
 #~ msgstr "Check what was created."
+
+#: src/data/product-copy.ts:43
+msgid "Check where the Archcore binary came from, what it connects to, how it updates itself, and how to turn that off or report a vulnerability."
+msgstr "Check where the Archcore binary came from, what it connects to, how it updates itself, and how to turn that off or report a vulnerability."
 
 #: src/components/pages/plugin.tsx:33
 #: src/components/sections/plugin-hosts-section.tsx:41
@@ -1300,6 +1312,10 @@ msgstr "Every agent reads the same folder"
 #~ msgid "Every command writes to <0>.archcore/</0>. Review in the PR, accept what fits, edit the rest."
 #~ msgstr "Every command writes to <0>.archcore/</0>. Review in the PR, accept what fits, edit the rest."
 
+#: src/components/pages/security.tsx:72
+msgid "Every release after v0.18.0 carries a signed build attestation. It states which commit and which workflow produced the file. To check the installed binary, use the <0>GitHub CLI</0>."
+msgstr "Every release after v0.18.0 carries a signed build attestation. It states which commit and which workflow produced the file. To check the installed binary, use the <0>GitHub CLI</0>."
+
 #: src/content/how-to-use/install.tsx:49
 #~ msgid "Everyday context needs no command — hooks inject the applicable rules as the agent edits. The CLI installs as a prerequisite: the plugin invokes <0>archcore</0> from your PATH."
 #~ msgstr "Everyday context needs no command — hooks inject the applicable rules as the agent edits. The CLI installs as a prerequisite: the plugin invokes <0>archcore</0> from your PATH."
@@ -1379,6 +1395,10 @@ msgstr "failed"
 #: src/components/sections/plugin-pillars-section.tsx:98
 #~ msgid "Find stale, missing, or drifting docs"
 #~ msgstr "Find stale, missing, or drifting docs"
+
+#: src/components/pages/security.tsx:129
+msgid "Finds and downloads a new release"
+msgstr "Finds and downloads a new release"
 
 #: src/components/sections/cli-pillars-section.tsx:34
 #~ msgid "Finds supported coding agents and picks the right integration path."
@@ -1480,7 +1500,7 @@ msgstr "Get updates"
 #~ msgid "Git-native context"
 #~ msgstr "Git-native context"
 
-#: src/data/navigation.ts:46
+#: src/data/navigation.ts:47
 msgid "Git-native context for AI coding agents."
 msgstr "Git-native context for AI coding agents."
 
@@ -1495,6 +1515,10 @@ msgstr "Git-native context for AI coding agents."
 #: src/components/sections/cli-hero-section.tsx:20
 #~ msgid "Git-native project context<0/>for every AI coding agent."
 #~ msgstr "Git-native project context<0/>for every AI coding agent."
+
+#: src/components/pages/security.tsx:56
+msgid "GitHub Actions builds every release from a tagged commit. The <0>release workflow</0> is public too. Every pull request is scanned for known vulnerabilities with govulncheck."
+msgstr "GitHub Actions builds every release from a tagged commit. The <0>release workflow</0> is public too. Every pull request is scanned for known vulnerabilities with govulncheck."
 
 #: src/content/how-to-use/install.tsx:149
 #~ msgid "GitHub Copilot CLI"
@@ -1524,9 +1548,9 @@ msgstr "Git-native context for AI coding agents."
 #~ msgid "Hooks need Codex's experimental flag; not on Windows"
 #~ msgstr "Hooks need Codex's experimental flag; not on Windows"
 
-#: src/components/sections/plugin-hosts-section.tsx:74
-#~ msgid "Host"
-#~ msgstr "Host"
+#: src/components/pages/security.tsx:113
+msgid "Host"
+msgstr "Host"
 
 #: src/components/sections/plugin-hosts-section.tsx:131
 #~ msgid "Host support resources"
@@ -1543,6 +1567,11 @@ msgstr "How is this different from CLAUDE.md or AGENTS.md?"
 #: src/components/sections/spec-driven-section.tsx:32
 #~ msgid "How it gets built"
 #~ msgstr "How it gets built"
+
+#: src/components/pages/security.tsx:25
+#: src/components/pages/security.tsx:175
+msgid "How it updates itself"
+msgstr "How it updates itself"
 
 #: src/data/recipe-labels.ts:15
 msgid "How it works"
@@ -1592,6 +1621,10 @@ msgstr "I already have a CLAUDE.md or .cursor/rules. Do I start over?"
 #: src/data/recipe-labels.ts:86
 msgid "If the agent reports a missing tool or instruction file, finish that setup before starting work."
 msgstr "If the agent reports a missing tool or instruction file, finish that setup before starting work."
+
+#: src/components/pages/security.tsx:92
+msgid "If the check fails for a release after v0.18.0, do not run the file. Report it to us."
+msgstr "If the check fails for a release after v0.18.0, do not run the file. Report it to us."
 
 #: src/content/how-to-use/cases.tsx:110
 #~ msgid "If the decision is still open, ask \"should we switch to gRPC\" and you get an RFC, plus a resolution step for when you land it."
@@ -1651,7 +1684,7 @@ msgstr "In .archcore/ inside your repository, as Markdown with YAML frontmatter.
 #~ msgid "In Codex, run <0>/plugins</0>, open Archcore, select Install plugin. MCP is auto-registered. Hooks are experimental on Codex. Turn them on with <1>codex --enable hooks</1>, and note they don't run on Windows."
 #~ msgstr "In Codex, run <0>/plugins</0>, open Archcore, select Install plugin. MCP is auto-registered. Hooks are experimental on Codex. Turn them on with <1>codex --enable hooks</1>, and note they don't run on Windows."
 
-#: src/data/navigation.ts:44
+#: src/data/navigation.ts:45
 #: src/data/recipe-labels.ts:14
 msgid "Install"
 msgstr "Install"
@@ -1663,7 +1696,7 @@ msgid "Install Archcore"
 msgstr "Install Archcore"
 
 #: src/components/closing-cta.tsx:9
-#: src/data/navigation.ts:57
+#: src/data/navigation.ts:58
 msgid "Install Archcore →"
 msgstr "Install Archcore →"
 
@@ -1802,7 +1835,7 @@ msgid "Keep the instructions you already use"
 msgstr "Keep the instructions you already use"
 
 #: src/components/closing-cta.tsx:5
-#: src/data/navigation.ts:56
+#: src/data/navigation.ts:57
 msgid "Keep your project decisions ready for the next task."
 msgstr "Keep your project decisions ready for the next task."
 
@@ -2003,7 +2036,7 @@ msgstr "MCP registration is automatic. Hook availability depends on the installe
 #~ msgid "MCP setup is a chore"
 #~ msgstr "MCP setup is a chore"
 
-#: src/data/navigation.ts:45
+#: src/data/navigation.ts:46
 msgid "Menu"
 msgstr "Menu"
 
@@ -2035,6 +2068,10 @@ msgstr "Model"
 #: src/content/how-to-use/idea-no-context.tsx:86
 #~ msgid "Move from idea to PRD."
 #~ msgstr "Move from idea to PRD."
+
+#: src/components/pages/security.tsx:151
+msgid "Moves a plugin installed under an old repository name"
+msgstr "Moves a plugin installed under an old repository name"
 
 #: src/components/sections/plugin-pillars-section.tsx:104
 #~ msgid "Navigate the skill catalog"
@@ -2220,6 +2257,11 @@ msgstr "Not sure where to start?"
 #~ msgid "On hosts with pre-write hooks, Archcore delivers the documents that constrain a file before the agent edits it. Other MCP agents can search and read the same documents during the task."
 #~ msgstr "On hosts with pre-write hooks, Archcore delivers the documents that constrain a file before the agent edits it. Other MCP agents can search and read the same documents during the task."
 
+#: src/components/pages/security.tsx:80
+#: src/components/pages/security.tsx:214
+msgid "On macOS, Linux, or WSL:"
+msgstr "On macOS, Linux, or WSL:"
+
 #: src/components/sections/plugin-hero-section.tsx:134
 msgid "On OpenCode 1.x, run opencode plugin -g @archcore/opencode-plugin instead. Restart OpenCode. The commands start with /archcore-, for example /archcore-plan."
 msgstr "On OpenCode 1.x, run opencode plugin -g @archcore/opencode-plugin instead. Restart OpenCode. The commands start with /archcore-, for example /archcore-plan."
@@ -2228,6 +2270,10 @@ msgstr "On OpenCode 1.x, run opencode plugin -g @archcore/opencode-plugin instea
 #: src/components/guide-page-layout.tsx:25
 msgid "On this page"
 msgstr "On this page"
+
+#: src/components/pages/security.tsx:86
+msgid "On Windows, in PowerShell:"
+msgstr "On Windows, in PowerShell:"
 
 #: src/components/sections/cross-agent-section.tsx:47
 #~ msgid "One binary and a local MCP server for every other agent, and for CI."
@@ -2569,7 +2615,7 @@ msgstr "Plugin repo"
 #~ msgid "Prefer to install from inside your agent? See the per-host plugin install"
 #~ msgstr "Prefer to install from inside your agent? See the per-host plugin install"
 
-#: src/data/navigation.ts:39
+#: src/data/navigation.ts:40
 msgid "Privacy"
 msgstr "Privacy"
 
@@ -2637,6 +2683,11 @@ msgstr "Proposes documents for the architecture, rules, and key modules. You app
 #: src/components/sections/plugin-pillars-section.tsx:12
 msgid "Read the repository and create its initial project documents."
 msgstr "Read the repository and create its initial project documents."
+
+#: src/components/pages/security.tsx:22
+#: src/components/pages/security.tsx:45
+msgid "Read the source"
+msgstr "Read the source"
 
 #: src/content/how-to-use/capture-existing.tsx:36
 #~ msgid "Reads the folder, picks <0>type=spec</0> automatically."
@@ -2732,6 +2783,11 @@ msgstr "Record the decision to use a token bucket in Redis."
 #~ msgid "Relations are wired automatically: the rule <0>implements</0> the spec, the guide is <1>related</1> to the rule."
 #~ msgstr "Relations are wired automatically: the rule <0>implements</0> the spec, the guide is <1>related</1> to the rule."
 
+#: src/components/pages/security.tsx:27
+#: src/components/pages/security.tsx:211
+msgid "Remove Archcore"
+msgstr "Remove Archcore"
+
 #: src/components/sections/cli-hero-section.tsx:19
 #~ msgid "Repo memory<0/>for every AI coding agent."
 #~ msgstr "Repo memory<0/>for every AI coding agent."
@@ -2739,6 +2795,15 @@ msgstr "Record the decision to use a token bucket in Redis."
 #: src/components/sections/cli-pillars-section.tsx:27
 #~ msgid "Repo-native directory for decisions, rules, plans, guides, and specs."
 #~ msgstr "Repo-native directory for decisions, rules, plans, guides, and specs."
+
+#: src/components/pages/security.tsx:28
+#: src/components/pages/security.tsx:232
+msgid "Report a vulnerability"
+msgstr "Report a vulnerability"
+
+#: src/components/pages/security.tsx:235
+msgid "Report it privately <0>on GitHub</0> or by email to <1>archcore-ai@proton.me</1>. Please do not open a public issue. Fixes ship in the next release."
+msgstr "Report it privately <0>on GitHub</0> or by email to <1>archcore-ai@proton.me</1>. Please do not open a public issue. Fixes ship in the next release."
 
 #: src/content/how-to-use/use-context.tsx:104
 #~ msgid "Reports missing relations, orphaned documents, and decisions whose target code paths have moved."
@@ -2887,6 +2952,10 @@ msgstr "Run in your terminal:"
 #~ msgid "Running Gemini CLI, OpenCode, Roo Code, or Cline? The CLI wires all eight supported agents over MCP. Five also support session hooks; the CLI page lists the differences."
 #~ msgstr "Running Gemini CLI, OpenCode, Roo Code, or Cline? The CLI wires all eight supported agents over MCP. Five also support session hooks; the CLI page lists the differences."
 
+#: src/components/pages/security.tsx:156
+msgid "Runs only for those installs"
+msgstr "Runs only for those installs"
+
 #: src/components/sections/before-after-section.tsx:53
 #~ msgid "Same prompt. Different agent."
 #~ msgstr "Same prompt. Different agent."
@@ -2928,6 +2997,15 @@ msgstr "Scope a feature or refactor before implementation."
 #~ msgid "Scoped rules"
 #~ msgstr "Scoped rules"
 
+#: src/components/pages/security.tsx:33
+#: src/data/navigation.ts:39
+msgid "Security"
+msgstr "Security"
+
+#: src/components/pages/security.tsx:14
+msgid "Security: what the Archcore CLI does and how to verify it"
+msgstr "Security: what the Archcore CLI does and how to verify it"
+
 #: src/data/recipe-labels.ts:21
 msgid "See an example →"
 msgstr "See an example →"
@@ -2943,7 +3021,7 @@ msgstr "See how Archcore is used"
 #: src/components/closing-cta.tsx:10
 #: src/components/sections/how-to-use-cta-section.tsx:37
 #: src/components/sections/how-to-use-cta-section.tsx:75
-#: src/data/navigation.ts:58
+#: src/data/navigation.ts:59
 msgid "See how it works"
 msgstr "See how it works"
 
@@ -2994,6 +3072,10 @@ msgstr "See what the plugin adds"
 #: src/components/sections/context-engineering-section.tsx:25
 #~ msgid "Selective"
 #~ msgstr "Selective"
+
+#: src/components/pages/security.tsx:140
+msgid "Sends one event per update attempt"
+msgstr "Sends one event per update attempt"
 
 #: src/components/sections/cli-repo-layout-section.tsx:48
 #~ msgid "Session hooks load the rules and ADRs for what you're touching."
@@ -3162,12 +3244,12 @@ msgstr "Spec-driven development for AI coding agents"
 #~ msgid "Specs, decisions, rules, plans, and project knowledge."
 #~ msgstr "Specs, decisions, rules, plans, and project knowledge."
 
-#: src/data/navigation.ts:42
+#: src/data/navigation.ts:43
 msgid "Star"
 msgstr "Star"
 
 #: src/components/sections/star-cta-section.tsx:60
-#: src/data/navigation.ts:43
+#: src/data/navigation.ts:44
 msgid "Star Archcore on GitHub"
 msgstr "Star Archcore on GitHub"
 
@@ -3200,7 +3282,7 @@ msgid "Start a new session in this project and ask your agent:"
 msgstr "Start a new session in this project and ask your agent:"
 
 #: src/components/closing-cta.tsx:4
-#: src/data/navigation.ts:55
+#: src/data/navigation.ts:56
 msgid "Start with Archcore."
 msgstr "Start with Archcore."
 
@@ -3397,6 +3479,10 @@ msgstr "The Archcore plugin adds planning, documentation, and review skills to y
 #~ msgid "The Archcore plugin loads your architecture, rules, and decisions into Claude Code, Cursor, Codex, and Copilot CLI, so the agent follows your team's truth."
 #~ msgstr "The Archcore plugin loads your architecture, rules, and decisions into Claude Code, Cursor, Codex, and Copilot CLI, so the agent follows your team's truth."
 
+#: src/components/pages/security.tsx:194
+msgid "The binaries have no Apple or Microsoft signature. Your system can warn about a file you download with a browser."
+msgstr "The binaries have no Apple or Microsoft signature. Your system can warn about a file you download with a browser."
+
 #: src/content/how-to-use/idea-no-context.tsx:271
 #~ msgid "The cascade gave you four linked documents. Here's how to put them to work in your next coding session."
 #~ msgstr "The cascade gave you four linked documents. Here's how to put them to work in your next coding session."
@@ -3421,13 +3507,25 @@ msgstr "The change"
 #~ msgid "The cheapest unit of vision context is an <0>.idea.md</0>, one paragraph of intent, no commitment yet. Land that before you reach for PRD or plan."
 #~ msgstr "The cheapest unit of vision context is an <0>.idea.md</0>, one paragraph of intent, no commitment yet. Land that before you reach for PRD or plan."
 
+#: src/components/pages/security.tsx:48
+msgid "The CLI and the plugin are open source under Apache 2.0. The CLI source is in <0>cli/ on the dev branch</0>. The main branch carries only the published plugin."
+msgstr "The CLI and the plugin are open source under Apache 2.0. The CLI source is in <0>cli/ on the dev branch</0>. The main branch carries only the published plugin."
+
 #: src/components/pages/how-to-use.tsx:49
 msgid "The CLI and the plugin live in one repository."
 msgstr "The CLI and the plugin live in one repository."
 
+#: src/components/pages/security.tsx:178
+msgid "The CLI can replace itself with a newer release while your agent runs it. It checks at most once per 24 hours. To stop this, set <0>ARCHCORE_NO_AUTO_UPDATE=1</0> in the environment your agent passes to <1>archcore mcp</1>. You can still run <2>archcore update</2> yourself."
+msgstr "The CLI can replace itself with a newer release while your agent runs it. It checks at most once per 24 hours. To stop this, set <0>ARCHCORE_NO_AUTO_UPDATE=1</0> in the environment your agent passes to <1>archcore mcp</1>. You can still run <2>archcore update</2> yourself."
+
 #: src/content/how-to-use/install.tsx:49
 #~ msgid "The CLI installs as a prerequisite — the plugin invokes <0>archcore</0> from your PATH."
 #~ msgstr "The CLI installs as a prerequisite — the plugin invokes <0>archcore</0> from your PATH."
+
+#: src/components/pages/security.tsx:104
+msgid "The CLI works with your documents locally. It connects to the network in these cases:"
+msgstr "The CLI works with your documents locally. It connects to the network in these cases:"
 
 #. js-lingui-explicit-id
 #: src/data/product-copy.ts:18
@@ -3513,6 +3611,10 @@ msgstr "The install script adds the CLI and the plugin when your host CLI is on 
 #: src/components/sections/cli-pillars-section.tsx:23
 msgid "The install script adds the plugin to supported host CLIs already on PATH. Cursor requires installation through its Plugins panel."
 msgstr "The install script adds the plugin to supported host CLIs already on PATH. Cursor requires installation through its Plugins panel."
+
+#: src/components/pages/security.tsx:200
+msgid "The installer and the automatic update check the SHA-256 checksum, not the attestation. A checksum catches a damaged download. It does not catch a replaced release."
+msgstr "The installer and the automatic update check the SHA-256 checksum, not the attestation. A checksum catches a damaged download. It does not catch a replaced release."
 
 #: src/data/recipe-labels.ts:20
 msgid "The instructions ask your agent to:"
@@ -3765,6 +3867,10 @@ msgstr "To update, review changes to the instructions before replacing your copy
 #~ msgid "Turn an idea into a scoped implementation plan"
 #~ msgstr "Turn an idea into a scoped implementation plan"
 
+#: src/components/pages/security.tsx:119
+msgid "Turn it off"
+msgstr "Turn it off"
+
 #: src/content/how-to-use/capture-existing.tsx:147
 #~ msgid "Turn the spec into a rule + guide."
 #~ msgstr "Turn the spec into a rule + guide."
@@ -3870,6 +3976,11 @@ msgstr "Verification records"
 msgid "Verified in part"
 msgstr "Verified in part"
 
+#: src/components/pages/security.tsx:23
+#: src/components/pages/security.tsx:69
+msgid "Verify the binary"
+msgstr "Verify the binary"
+
 #: src/content/how-to-use/install.tsx:171
 #: src/content/how-to-use/install.tsx:252
 #~ msgid "Verify the install"
@@ -3923,6 +4034,11 @@ msgstr "What does the plugin add?"
 msgid "What is repo memory?"
 msgstr "What is repo memory?"
 
+#: src/components/pages/security.tsx:24
+#: src/components/pages/security.tsx:101
+msgid "What it connects to"
+msgstr "What it connects to"
+
 #: src/components/sections/spec-driven-section.tsx:30
 #~ msgid "What it must do"
 #~ msgstr "What it must do"
@@ -3951,6 +4067,11 @@ msgstr "What the plugin adds"
 #: src/content/how-to-use/use-context.tsx:151
 #~ msgid "What to try next."
 #~ msgstr "What to try next."
+
+#: src/components/pages/security.tsx:26
+#: src/components/pages/security.tsx:190
+msgid "What we do not cover yet"
+msgstr "What we do not cover yet"
 
 #: src/components/sections/spec-driven-section.tsx:29
 #~ msgid "What we might build"
@@ -4031,6 +4152,10 @@ msgstr "Which AI agents does the CLI support?"
 #: src/components/pages/how-to-use.tsx:161
 msgid "While you code, supported hooks bring relevant specs and decisions to your agent. At the start of a session, they provide a recap of decisions and work in progress. Other agents can read the same documents through MCP."
 msgstr "While you code, supported hooks bring relevant specs and decisions to your agent. At the start of a session, they provide a recap of decisions and work in progress. Other agents can read the same documents through MCP."
+
+#: src/components/pages/security.tsx:116
+msgid "Why"
+msgstr "Why"
 
 #: src/content/how-to-use/capture-existing.tsx:196
 #~ msgid "Why CLI here: finer control — choose your own relation types (related vs depends_on, etc.) instead of accepting the plugin's defaults."
@@ -4411,6 +4536,10 @@ msgstr "Your coding agent reads them before it writes, so it builds by this repo
 #: src/content/how-to-use/cycle.tsx:65
 #~ msgid "Your diff read against the spec from step 2 and the ADR from step 3, in both directions: code that drifted, and documents the change made wrong."
 #~ msgstr "Your diff read against the spec from step 2 and the ADR from step 3, in both directions: code that drifted, and documents the change made wrong."
+
+#: src/components/pages/security.tsx:222
+msgid "Your documents in <0>.archcore/</0> stay. The entries that <1>archcore init</1> added to the agent settings in each project stay too. Delete them by hand."
+msgstr "Your documents in <0>.archcore/</0> stay. The entries that <1>archcore init</1> added to the agent settings in each project stay too. Delete them by hand."
 
 #: src/components/sections/how-to-use-start-section.tsx:44
 #~ msgid "Your first fifteen minutes"
