@@ -8,6 +8,7 @@
 - [Plugin](https://archcore.ai/plugin/): /archcore slash commands, skills, and guardrails for Claude Code, Cursor, Codex CLI, and GitHub Copilot CLI
 - [CLI](https://archcore.ai/cli/): single cross-platform binary that scaffolds .archcore/, runs a local MCP server, and connects eight AI coding agents over MCP, with session hooks on five supported hosts
 - [How to use](https://archcore.ai/how-to-use/): one feature through init, plan, document, and review, with prompts and slash-command shortcuts
+- [Security](https://archcore.ai/security/): how to verify the binary, what it connects to, how it updates itself, and how to report a vulnerability
 - [Privacy policy](https://archcore.ai/privacy/): local-first data practices
 
 ## Reference

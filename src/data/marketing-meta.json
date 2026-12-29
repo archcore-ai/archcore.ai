@@ -140,5 +140,25 @@
       }
     ],
     "descriptionKey": "privacyDescription"
+  },
+  "security": {
+    "title": "Security: what the Archcore CLI does and how to verify it",
+    "ogImage": "https://archcore.ai/og-image.png",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Archcore",
+        "url": "https://archcore.ai",
+        "logo": "https://archcore.ai/logo.png",
+        "sameAs": [
+          "https://github.com/archcore-ai",
+          "https://x.com/archcore_ai",
+          "https://discord.gg/5YC8pdjD",
+          "https://t.me/archcore_ai"
+        ]
+      }
+    ],
+    "descriptionKey": "securityDescription"
   }
 }

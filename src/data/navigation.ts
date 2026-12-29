@@ -36,6 +36,7 @@ export const primaryLinks = [
   link("/cli/", msg`CLI`),
   ...headerLinks,
   { href: LINKS.org, en: "GitHub", ru: "GitHub" },
+  link("/security/", msg`Security`),
   link("/privacy/", msg`Privacy`),
 ];
 export const chromeLabels = {

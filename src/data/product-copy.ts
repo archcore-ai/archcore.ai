@@ -40,6 +40,11 @@ export const productCopy = {
     message:
       "How Archcore handles project data, install and update analytics, and website analytics. Local storage, AI host providers, and analytics opt-out options.",
   },
+  securityDescription: /* i18n */ {
+    id: "1tweSt",
+    message:
+      "Check where the Archcore binary came from, what it connects to, how it updates itself, and how to turn that off or report a vulnerability.",
+  },
   delivery: /* i18n */ {
     id: "MRsrOn",
     message:

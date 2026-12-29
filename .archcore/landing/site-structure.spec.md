@@ -17,13 +17,14 @@ Out of scope: copy, positioning, and per-page wording, which belong to `messagin
 
 ### Routes
 
-29 indexable routes. Every route ends in a trailing slash except the root.
+34 indexable routes. Every route ends in a trailing slash except the root.
 
 | Group | Routes | Source |
 |---|---|---|
 | Home | `/` | `src/pages/index.astro` |
 | Product | `/plugin/`, `/cli/`, `/how-to-use/` | `src/pages/` |
 | Legal | `/privacy/` | `src/pages/privacy/` |
+| Security | `/security/` | `src/pages/security/` |
 | Pillars | `/context-engineering/`, `/spec-driven-development/`, `/project-context/`, `/git-native-context/`, `/mcp/` | `src/content/pillars/` |
 | Hosts | `/claude-code/`, `/cursor/`, `/codex/`, `/github-copilot/`, `/gemini-cli/` | `src/content/pillars/` |
 | Blog | `/blog/` and one route per article | `src/content/blog/` |
