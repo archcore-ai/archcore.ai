@@ -54,7 +54,7 @@ workflow:
       description: "The agent reads the FPF pattern for the choice or the document type, such as C.32.ADR for an ADR. If an unknown input could reverse a choice, it defers or asks instead of guessing."
     - title: "Save a draft with the missing parts"
       description: "The agent adds what the template misses, such as How to verify or When to revisit, and saves a draft in .archcore/ with the pattern IDs. You accept it in review."
-  note: "Both Archcore and the FPF MCP server must already be set up; the recipe also works inside /archcore:plan and /archcore:document."
+  note: "Both Archcore and the FPF MCP server must already be set up; the recipe also works inside /archcore:plan."
 pilot:
   heading: "Documents a later reader can check."
   summary: "With these instructions, 24 of 33 documents covered every graded item. With Archcore alone, 6 of 34 did."
@@ -99,7 +99,7 @@ ru:
         description: "Агент читает паттерн FPF для выбора или для типа документа, например C.32.ADR для ADR. Если неизвестные данные могут перевернуть выбор, он откладывает решение или спрашивает, а не угадывает."
       - title: "Сохранить черновик с недостающим"
         description: "Агент дописывает то, чего нет в шаблоне, например How to verify или When to revisit, и сохраняет черновик в .archcore/ с номерами паттернов. Принимаете его вы на review."
-    note: "Archcore и MCP-сервер FPF должны быть уже настроены; рецепт работает и внутри /archcore:plan и /archcore:document."
+    note: "Archcore и MCP-сервер FPF должны быть уже настроены; рецепт работает и внутри /archcore:plan."
   pilot:
     heading: "Документы, которые потом можно проверить."
     summary: "С этими инструкциями 24 документа из 33 закрыли все оцениваемые пункты. С одним Archcore таких было 6 из 34."

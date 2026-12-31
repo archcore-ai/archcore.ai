@@ -11,8 +11,8 @@ import { RailSection } from "@/components/sections/rail-section";
  * two earlier revisions of this page and said the impact was not clear, and
  * both of those revisions stated benefits without the mechanism beside them.
  *
- * Each claim maps to one command, in the order the README uses since
- * 2026-10-05: plan before you build, document as you go, review before merge.
+ * Each claim maps to one moment, in the order the README uses: plan before
+ * you build, a plain sentence as you go (no command), review before merge.
  * The package sizes come from the route table in the plugin's
  * skills/_shared/delta-routing.md.
  * The review verdict token is the one the review skill emits
@@ -36,8 +36,8 @@ export function OutcomesSection() {
       claim: <Trans>Decisions stay and shape the next change</Trans>,
       how: (
         <Trans>
-          <code className="font-mono text-[0.9em]">/archcore:document</code>{" "}
-          turns one sentence into a linked decision record in{" "}
+          Say the decision in one sentence, with no command, and your agent
+          writes the decision record in{" "}
           <code className="font-mono text-[0.9em]">.archcore/</code>. The next
           session and the next agent read it from the same folder.
         </Trans>

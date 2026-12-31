@@ -29,16 +29,18 @@ The entry-point shorthand slot under the works-with strip is **empty as of 2026-
 
 ## Product surface (plugin v0.9.0, CLI v0.8.4)
 
-Updated 2026-09-16 for plugin v0.9.0 and CLI v0.8.4 (first written 2026-08-07 for v0.7.0). These counts and names are load-bearing — every surface that states them must match.
+Updated 2026-09-16 for plugin v0.9.0 and CLI v0.8.4 (first written 2026-08-07 for v0.7.0). The command set, the third stage of the loop, and the type selection were corrected on 2026-12-31 for archcore pull request 62, released as v0.20.0 on 2026-12-31 (CLI and plugin; the release before it was v0.19.2). These counts and names are load-bearing — every surface that states them must match.
 
-- **The plugin has FOUR slash commands**, not seven: `/archcore:init`, `/archcore:plan`, `/archcore:document`, `/archcore:review`. The v0.6-era `context`, `capture`, `decide`, `audit`, and `help` commands were removed. `capture` and `decide` folded into `document`; `audit` folded into `review`; `context` became automatic; `help` was dropped.
-- **The four are a loop, not a menu.** `init` makes the repo legible, `plan` scopes the work, `document` records what was settled, `review` reads the branch against both. Copy that presents them as four independent features loses the argument that makes the product cohere, and copy that presents them out of order breaks it outright.
+- **The plugin has THREE slash commands:** `/archcore:init`, `/archcore:plan`, `/archcore:review`. `/archcore:document` was removed on 2026-12-31. `/archcore:plan` opens a document: future work, or a present fact the request states (a decision already made, existing code to describe, a finished report, or one external material). `/archcore:review` closes what is open: it checks the branch against the documents, asks the verdict of each open `rfc` and each finished `rnd`, and closes finished plans and drafts. Source of truth: `plugin/README.md` in `archcore-ai/archcore`. The v0.6-era `context`, `capture`, `decide`, `audit`, and `help` commands were removed. `capture` and `decide` folded into `document`, which `plan` and the plain sentence replaced; `audit` folded into `review`; `context` became automatic; `help` was dropped.
+- **The third step has no command.** Between `plan` and `review` the user says a plain sentence ("we decided to use X", "we have not chosen between A and B yet", "this limit comes from that vendor page") and the agent records the document. Copy MUST NOT show a slash command for this step.
+- **The plugin ships no subagent.** The read-only `archcore-auditor` was removed on every host on 2026-12-31. Its coverage check is part of `/archcore:review`. Copy MUST NOT name an Archcore subagent or auditor.
+- **The four steps are a loop, not a menu.** `init` makes the repo legible, `plan` scopes the work, a plain sentence with no command records what was settled, `review` reads the branch against both. Copy that presents them as four independent features loses the argument that makes the product cohere, and copy that presents them out of order breaks it outright.
 - **Plain English is the primary interface, and the slash command is a shortcut.** The plugin's skills route on natural-language triggers ("Record the decision to use PostgreSQL", "Document the auth module", "Plan the auth redesign", "Review my branch"), and the same instruments are reachable over MCP from any agent. Copy MAY show a slash command as a shortcut; it MUST NOT present the command as the only way in.
 - **Everyday context needs no command.** Hooks inject the applicable rules and specs when the agent edits a file, and each session opens with a recap of what is decided and in progress. Copy MUST NOT tell users to run a command to load context.
-- **Commands take a mode as the first word, not a flag (plugin v0.9.0).** `/archcore:init refresh|domain <slug>` (settings `--depth`, `--scale`; `--mode` became `--scale`), `/archcore:plan sdd|sources|iso|research <topic>`, `/archcore:document decision|code|research <subject>`, `/archcore:review drift|deep|closeout|experience`. The former flags `--drift`, `--deep`, `--refresh`, and `--domain=` are now read as topic text, so copy that shows them shows a command that no longer does what it says. `document evidence` is gone: one external material is filed through `document research`. Source of truth: `plugins/archcore/commands/*.md` and `skills/*/SKILL.md` argument hints. The `/spec-driven-development/` pillar was corrected on 2026-09-16.
+- **Commands take a mode as the first word, not a flag (plugin v0.9.0).** `/archcore:init refresh|domain <slug>` (settings `--depth`, `--scale`; `--mode` became `--scale`), `/archcore:plan sdd|sources|iso|research <topic>`, `/archcore:review drift|deep|closeout|experience`. The plugin README read on 2026-12-31 states that these mode words were retired on 2026-10-16 and are read as topic text; this bullet was corrected on that date only for the removed `document` command. The former flags `--drift`, `--deep`, `--refresh`, and `--domain=` are now read as topic text, so copy that shows them shows a command that no longer does what it says. One external material is filed in plain words, for example `/archcore:plan file <material> as evidence`. Source of truth: `plugins/archcore/commands/*.md` and `skills/*/SKILL.md` argument hints. The `/spec-driven-development/` pillar was corrected on 2026-09-16.
 - **`/archcore:plan` computes its route** rather than running one fixed cascade. A small fix takes the null route and produces no documents; one capability gets a spec and a plan; a large initiative gets an umbrella PRD with one spec per capability. The modes `sdd` (default), `sources` (market research), `iso` (regulated work), and `research` (technical investigation) run a path directly. Source of truth: `plugins/archcore/skills/plan/SKILL.md`. Copy that calls `plan` a fixed idea → PRD → spec → plan cascade is describing v0.7.
 - **MCP prompts no longer exist.** The `product_track` / `architecture_track` / `standard_track` / `sources_track` / `iso_track` prompt cascades were removed from the CLI in v0.7.0. The MCP surface is tool-only: 10 document tools.
-- **Document-type count:** the product exposes **23** typed document types — 13 vision, 8 knowledge, 2 experience. The number is owned by `concepts/core-concepts` in the shared context, not here. `research` (vision) and `evidence` (knowledge) shipped in CLI and plugin v0.8.3 on 2026-09-07; `journey` (vision) and `scenario` (knowledge) shipped in CLI v0.8.4 and plugin v0.9.0 on 2026-09-16. The plugin produces them only on CLI ≥ 0.8.4. A `scenario` illustrates one existing spec with actor-subject flows and Given/When/Then examples; a `journey` is the intended path of one user type before a spec exists, and only `/archcore:plan` produces it. Every count mention on any surface says 23. Site copy said 19 until 2026-09-16; `docs.archcore.ai` still said 21 on that date, which is drift against shipped code. The standing rule applies — where docs and shipped code disagree, the landing follows the code.
+- **Document-type count:** the product exposes **23** typed document types — 13 vision, 8 knowledge, 2 experience. The number is owned by `concepts/core-concepts` in the shared context, not here. `research` (vision) and `evidence` (knowledge) shipped in CLI and plugin v0.8.3 on 2026-09-07; `journey` (vision) and `scenario` (knowledge) shipped in CLI v0.8.4 and plugin v0.9.0 on 2026-09-16. The plugin produces them only on CLI ≥ 0.8.4. A `scenario` illustrates one existing spec with actor-subject flows and Given/When/Then examples; a `journey` is a user path that no spec covers yet; it needs no `prd`, and the agent writes it on any write path. **The situation selects the document type** on every write path, with or without a command: `rnd`, `evidence`, `journey`, `scenario`, and `prd` no longer wait for a request. `rfc` was already written unasked in v0.19.2; only the wording of its situation changed. Only `idea`, `research`, `task-type`, and `cpat` are written on request. Copy MUST NOT announce a type as deprecated, and copy SHOULD NOT promote `cpat` or `task-type`. A choice the owner has not made is an `rfc`, not a draft `adr`. A question that waits for a fact is a short `rnd` that ends in a recommendation. An `evidence` records one external material, and only when a claim falls if that material is wrong. Source of truth: `cli/internal/mcp/tools/create_document.go`. A `scenario` illustrates one linked `spec` when a user sees the behavior. It needs a covering `spec` and no code: the agent can write it at planning, or at review for behavior that runs and has no scenario yet (tool description since commit 6056833). Copy MUST NOT say that a `scenario` waits for code or belongs only to review. Every count mention on any surface says 23. Site copy said 19 until 2026-09-16; `docs.archcore.ai` still said 21 on that date, which is drift against shipped code. The standing rule applies — where docs and shipped code disagree, the landing follows the code.
 - **Relation count:** **7** relation types — structural `related`, `implements`, `extends`, `depends_on`; evidential `supports`, `contradicts`; temporal `supersedes`. Source of truth: CLI `internal/sync/manifest.go`. A bullet that lists only the four structural relations reads as the full set; name all seven or say "including". The `git-native-context` and `spec-driven-development` pillars list all seven as of 2026-09-16.
 - **`/archcore:review` ends in a verdict per finding:** `spec-wrong` (the document is stale), `code-wrong` (the code violates a decision), `ok`. Source of truth: `plugins/archcore/skills/review/SKILL.md`. The home loop section and the `index.html` loop paragraph both name the three tokens as of 2026-08-31, so a rename in that skill falsifies two surfaces at once.
 
@@ -84,7 +86,7 @@ The owner reaffirmed the single-product framing on 2026-09-09. This replaces the
 9. Host-specific setup instructions MUST distinguish compatibility requirements from choosing a product.
 10. The home page MUST retain one installation path in the hero.
 11. The home page MUST NOT render Plugin / CLI comparison tabs or cards.
-12. The walkthrough MUST retain one init → plan → document → review loop.
+12. The walkthrough MUST retain one init → plan → as-you-go → review loop, whose third step has no command.
 13. The shared header MUST omit component links.
 14. The footer MUST retain links to both component guides.
 
@@ -109,7 +111,7 @@ Fixed by `landing/home-plain-language-rail.adr.md` (2026-09-12), which supersede
 | 1 | H1, two plain sentences, one install path | `hero-section` | `#top`, `#install` |
 | 2 | What you get, three claims with their mechanism | `outcomes-section` | `#problem` |
 | 3 | The example `.archcore/` directory | `documents-section` | `#git-native` |
-| 4 | The four skills | `skills-section` | `#how-it-works` |
+| 4 | The four things you say: three skills and one plain sentence | `skills-section` | `#how-it-works` |
 | 5 | Cross-agent support | `agents-section` | `#cross-agent` |
 | 6 | FAQ | `faq-section` | `#faq` |
 | 7 | Closing row | `star-cta-section` | none |
@@ -161,20 +163,20 @@ Fixed by `landing/home-plain-language-rail.adr.md` (2026-09-12), which supersede
 
 Per-page OG cards (`scripts/generate-og-image.mts` `VARIANTS`) must mirror these page H1s and subheads. The `/how-to-use` card may shorten the heading to name the loop. The route-meta config in `scripts/prerender-routes.mts` `ROUTES` must mirror the page's `usePageMeta` arguments, and each route's static `body.paragraphs` must state the same claims as the page's visible sections — that body is what non-JS crawlers read.
 
-**The `/how-to-use` OG variant describes the init → plan → document → review loop.** The image MAY use the shortened heading in @scripts/generate-og-image.mts; its description MUST come from @src/data/product-copy.ts.
+**The `/how-to-use` OG variant describes the init → plan → plain sentence → review loop.** The image MAY use the shortened heading in @scripts/generate-og-image.mts; its description MUST come from @src/data/product-copy.ts.
 
 ### The loop: content contract
 
 Governed by `landing/how-to-use-cases.adr.md`. The loop appears twice: as the whole of `/how-to-use` (after the claim and the install pair) and as the home page's How-it-works slot, which is section 4 as of 2026-08-31. Both render `src/content/how-to-use/cycle.tsx`.
 
-- **The four stages are `init` → `plan` → `document` → `review`, numbered, in that order.** They are a loop, so the order is not a preference.
-- **Each stage shows the skill and the prompt together.** The slash command in mono at the top, the sentence under it on the code surface. One without the other misrepresents the product.
+- **The four stages are `init` → `plan` → as you go → `review`, numbered, in that order.** They are a loop, so the order is not a preference. The third stage keeps the id `document`, because `/how-to-use/#document` is a published anchor.
+- **Each stage shows the skill and the prompt together.** The slash command in mono at the top, the sentence under it on the code surface. One without the other misrepresents the product. The third stage has no skill: it shows the label "No command" in the same slot.
 - **The list is vertical on every surface and every breakpoint.** A four-column grid wrapped each prompt to four or five lines and hid the sequence, which is the one thing the section exists to show.
-- **Every prompt in `cycle.tsx` is lifted from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"). A reader who copies one must get the stage the card describes. Check content changes against that file, never against another landing page.
+- **Every prompt of a stage with a skill in `cycle.tsx` is lifted from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"). A reader who copies one must get the stage the card describes. Check content changes against that file, never against another landing page. The sentences of the third stage follow the "As you go" section of the product README and the type list of `create_document`.
 - **All four stages run on one running example** (rate limiting for a public API), so step 4 visibly reads the documents steps 2 and 3 wrote. A stage that switches subject turns the loop back into a feature list. The hero's example `.archcore/` directory lists the documents those stages leave, and the Git tile diffs one of them; keep all three on the same example.
-- **The command-free part is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps.
+- **Automatic context delivery is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps.
 - **The home variant names the three review verdicts** (`spec-wrong`, `code-wrong`, `ok`) in its closing copy. The `/how-to-use` variant does not; it closes on the round-again claim instead.
-- **This content states product behavior in more detail than any other landing surface**, so it is the first thing a release falsifies. On any change to the four skills, re-read their "When to use" sections against `cycle.tsx`. Since 2026-08-31 the section sits higher on the home page, so a stale claim here is more visible, not less. Checked against plugin v0.9.0 on 2026-09-16: all four prompts still route to their stage.
+- **This content states product behavior in more detail than any other landing surface**, so it is the first thing a release falsifies. On any change to the three skills, re-read their "When to use" sections against `cycle.tsx`. Since 2026-08-31 the section sits higher on the home page, so a stale claim here is more visible, not less. Checked against plugin v0.9.0 on 2026-09-16: all four prompts still route to their stage. Checked against archcore pull request 62 on 2026-12-31: the `init`, `plan`, and `review` prompts match their skills, and the third stage has no command.
 
 **Host support has one source on the landing site.** The host matrix in `plugin-hosts-section.tsx` (`/plugin`) is the single place that states which hosts the plugin runs in, and the agent grid in `cli-agents-section.tsx` (`/cli`) is the single place that states which agents the CLI supports. FAQ answers, hero copy, the home cross-agent sentence, the loop intro, and prerender bodies may summarize them but must not contradict them, and a status change updates the landing block, the docs page, and the repo tagline together.
 
@@ -183,7 +185,7 @@ Governed by `landing/how-to-use-cases.adr.md`. The loop appears twice: as the wh
 **Host matrix (checked 2026-09-09 against CLI wiring and plugin installation documentation; OpenCode rows checked 2026-10-27 against CLI v0.14.4 and `@archcore/opencode-plugin` 0.14.4):**
 
 - **Plugin hosts (5):** Claude Code (production), Cursor 2.5+, Codex CLI 0.117+, GitHub Copilot CLI, OpenCode 1.18.34+ (all implemented).
-- **OpenCode installs its plugin globally.** The user runs `opencode plugin add @archcore/opencode-plugin` on 2.x, `opencode plugin -g @archcore/opencode-plugin` on 1.x, or `archcore init --agent opencode`. Since CLI v0.14.4 the platform installer installs it when `opencode` is on `PATH`; the retry is `archcore plugin install --agent opencode`, and it needs no project. Its commands are `/archcore-init`, `/archcore-plan`, `/archcore-document`, and `/archcore-review`.
+- **OpenCode installs its plugin globally.** The user runs `opencode plugin add @archcore/opencode-plugin` on 2.x, `opencode plugin -g @archcore/opencode-plugin` on 1.x, or `archcore init --agent opencode`. Since CLI v0.14.4 the platform installer installs it when `opencode` is on `PATH`; the retry is `archcore plugin install --agent opencode`, and it needs no project. Its commands are `/archcore-init`, `/archcore-plan`, and `/archcore-review`.
 - **CLI over MCP (8):** Claude Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Codex CLI, Roo Code, Cline (manual setup).
 - **CLI session hooks (6):** Claude Code, Cursor, Gemini CLI, Codex CLI, GitHub Copilot, OpenCode. The CLI writes no hook config for OpenCode: the Archcore plugin for OpenCode runs the hooks from JavaScript. Codex hook availability depends on the installed version and its hooks setting; the CLI wiring still disables hooks on Windows. Do not label hooks experimental across all Codex versions. Copilot has no pre-write context injection.
 - **The home cross-agent tile states pre-edit delivery without promising it everywhere.** Copilot has no pre-write context injection, so any copy that promises the behaviour "on every agent" is wrong. The tile says it happens where the host supports hooks; leave the per-host truth to the two matrix sections.
@@ -202,7 +204,7 @@ The owner requested these changes on 2026-09-09. This section governs `/cli/` an
 6. The Codex tab MUST show both marketplace registration and plugin installation commands.
 7. The Cursor tab MUST state the separate project MCP registration step.
 8. The Copilot tab MUST retain both plugin installation and project initialization.
-9. The plugin command list MUST retain the `init → plan → document → review` order.
+9. The plugin command list MUST retain the `init → plan → review` order.
 10. The plugin command introduction MUST present natural-language requests as an available interface.
 11. CLI setup copy MUST distinguish `archcore init` configuration from the plugin's `/archcore:init` repository analysis.
 12. Migration copy MUST describe agent-assisted conversion of selected existing content.
@@ -277,13 +279,15 @@ Host support and structured data get their own invariants because both failed si
 
 **Good (home install block):** the platform install script, then the works-with strip. Project setup with `archcore init` belongs in the next-step guide.
 
-**Good (a loop stage):** `/archcore:document` in mono, then "Record the decision to use a token bucket in Redis." on the code surface, then the ADR it produces.
+**Good (a loop stage):** `/archcore:plan` in mono, then "Plan rate limiting for the public API." on the code surface, then the spec and the plan it produces.
+
+**Good (the third stage):** the label "No command", then "We chose a token bucket in Redis over in-memory counters, because Redis is already our shared store." on the code surface, then the ADR the agent records.
 
 **Good (component roles):** The CLI sets up Archcore and connects agents. The plugin adds skills that use the CLI and the same project documents.
 
 **Bad:** Calling the plugin "the most polished experience" or presenting the component pages as two product choices.
 
-**Good (context framing):** "Four slash commands — and the everyday context needs none of them."
+**Good (context framing):** "Three slash commands, and the everyday context needs none of them."
 
 **Good (a command with a mode):** `/archcore:review drift` looks for documents the code moved away from.
 
@@ -311,7 +315,11 @@ Host support and structured data get their own invariants because both failed si
 
 **Bad:** The loop stages in a multi-column grid. Four columns wrap every prompt to five lines and lose the sequence, which is the whole claim.
 
-**Bad:** Presenting the four commands as a feature grid with no order — they are `init` → `plan` → `document` → `review`, and `review` reads what the two before it wrote.
+**Bad:** Presenting the four steps as a feature grid with no order — they are `init` → `plan` → a plain sentence → `review`, and `review` reads what the two before it wrote.
+
+**Bad:** `/archcore:document` on any surface. The command was removed on 2026-12-31, and a reader who copies it fails.
+
+**Bad:** "The `archcore-auditor` subagent checks coverage." The plugin ships no subagent; `/archcore:review` runs that check.
 
 **Bad:** "More than a spec workflow" as a section heading. "Workflow" is banned in positioning copy by `product/messaging-and-voice`, and the differentiation is one sentence inside the spec-driven section, not a ninth section.
 
@@ -356,12 +364,12 @@ Host support and structured data get their own invariants because both failed si
 7. Integration descriptions MAY state Archcore's contribution to the named pair without replacing the product definition.
 8. Host summaries MUST distinguish MCP access from automatic hook delivery.
 9. Copy MUST NOT promise pre-write injection to every MCP-aware agent.
-10. Copy MUST describe recording a decision as an explicit request to the agent.
+10. Copy MUST describe recording a decision as the agent's response to a sentence the user says, with or without a command.
 11. Copy MUST NOT promise that Archcore automatically records every decision.
 12. Shipping copy MUST NOT make an unqualified "No telemetry" claim.
 13. Analytics descriptions MUST distinguish local project-document storage from installation, update, and website analytics.
 14. Analytics details and opt-out instructions MUST remain consistent with @src/components/pages/privacy.tsx.
-15. References to the how-to page MUST describe the init → plan → document → review loop.
+15. References to the how-to page MUST describe the init → plan → as-you-go → review loop.
 
 The owner approved these corrections after the site-wide messaging audit on 2026-09-09. The trust strip now says "Open source · Local-first". This replaces its former telemetry claim. The article CTA no longer promises automatic pre-edit delivery to every host. The CLI hero, metadata, and OG image use one description. The plugin's generic description states project-context availability; host-specific sections describe automatic delivery.
 

@@ -5,7 +5,7 @@ Applies when both plugins are loaded. A tool, skill, or command that the session
 1. If the host shows Archcore tools by name only, load their schemas before the first repository read.
 2. When the user names a skill or `/archcore:*` command, load and follow that skill's own instructions, not a summary.
 3. When any skill or plan step says to read the project, call `search_documents` before reading repository files.
-4. After `/archcore:plan`, `/archcore:document`, `/archcore:review`, or `/archcore:init` is invoked, let that command finish before invoking `superpowers:brainstorming`.
+4. After `/archcore:plan`, `/archcore:review`, or `/archcore:init` is invoked, let that command finish before invoking `superpowers:brainstorming`.
 5. When an `/archcore:*` command reports missing design or execution work, offer the matching Superpowers skill to the user.
 6. If the user accepts that offer, pass the command's prepared inputs to the Superpowers skill.
 7. When the user starts through a Superpowers skill, keep to that skill's steps instead of an `/archcore:*` command.

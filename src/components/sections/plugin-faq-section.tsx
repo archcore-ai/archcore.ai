@@ -21,7 +21,7 @@ export function PluginFAQSection() {
     {
       question: _(msg`What are the plugin's commands?`),
       answer: _(
-        msg`/archcore:init, /archcore:plan, /archcore:document, and /archcore:review. They cover setup, planning, recording decisions, and checking changes. You can also ask in plain language.`
+        msg`/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes. To record a decision, say it in plain language: that needs no command.`
       ),
     },
     {

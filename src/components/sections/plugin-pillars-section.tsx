@@ -14,16 +14,14 @@ export function PluginPillarsSection() {
     },
     {
       command: "/archcore:plan",
-      outcome: _(msg`Scope a feature or refactor before implementation.`),
-    },
-    {
-      command: "/archcore:document",
-      outcome: _(msg`Record a decision or document existing code.`),
+      outcome: _(
+        msg`Scope a feature or refactor before implementation. It also takes a decision you already made or existing code to describe.`
+      ),
     },
     {
       command: "/archcore:review",
       outcome: _(
-        msg`Check the branch against recorded decisions and rules. Flag stale documents too.`
+        msg`Check the branch against recorded decisions and rules, and flag stale documents. It also asks for your verdict on each open proposal and closes finished plans.`
       ),
     },
   ];
@@ -34,8 +32,9 @@ export function PluginPillarsSection() {
       </h2>
       <p>
         <Trans>
-          Ask in plain language, or use these four shortcuts in order: init,
-          plan, document, review.
+          Ask in plain language, or use these three shortcuts in order: init,
+          plan, review. Between plan and review you need no command: say what
+          you decided, and your agent records it.
         </Trans>
       </p>
       <ol>
