@@ -42,7 +42,7 @@ The owner requested the article presentation used by the blog. @src/components/p
 
 ## Content update — 2026-12-31
 
-The owner ordered this change for archcore pull request 62 (plugin [VERSION REQUIRED], not released on that date). The plugin removed `/archcore:document` and ships three commands: `init`, `plan`, and `review`. @src/content/how-to-use/cycle.tsx keeps four stages and the layout. The third stage has no command: the reader says a plain sentence, and the agent selects the document type. The stage keeps the id `document`, because `/how-to-use/#document` is a published anchor. @src/content/how-to-use/types.ts makes `skill` optional, and both pages show the label "No command" in the skill slot.
+The owner ordered this change for archcore pull request 62 (plugin v0.20.0, released on that date). The plugin removed `/archcore:document` and ships three commands: `init`, `plan`, and `review`. @src/content/how-to-use/cycle.tsx keeps four stages and the layout. The third stage has no command: the reader says a plain sentence, and the agent selects the document type. The stage keeps the id `document`, because `/how-to-use/#document` is a published anchor. @src/content/how-to-use/types.ts makes `skill` optional, and both pages show the label "No command" in the skill slot.
 
 ## Alternatives
 

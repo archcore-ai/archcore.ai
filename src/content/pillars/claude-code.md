@@ -22,7 +22,7 @@ faq:
 
 Archcore gives Claude Code structured project context from Git: specs, architecture decisions, rules, plans, and project knowledge. Documents are read locally. The [privacy policy](/privacy/) explains installation and update analytics.
 
-*Updated December 31, 2026: The plugin has three commands. `/archcore:document` is removed in [VERSION REQUIRED]. To record a decision, say it in a plain sentence or pass it to `/archcore:plan`.*
+*Updated December 31, 2026: The plugin has three commands. `/archcore:document` is removed in v0.20.0. To record a decision, say it in a plain sentence or pass it to `/archcore:plan`.*
 
 Claude Code is Archcore's **production plugin host**. It gets the full surface: slash commands, skills, gated tracks, guardrails, MCP tools, and session hooks.
 
