@@ -1,9 +1,14 @@
 /* Content for /how-to-use: the install line, then one full cycle.
  *
- * Every `prompt` is lifted from the trigger phrases in the plugin's own skills
- * (`plugins/archcore/skills/*\/SKILL.md`, "When to use"), so a reader who
- * copies one gets the stage the card describes. Change a prompt here only
- * against that file, never against another page.
+ * Every `prompt` of a stage with a `skill` is lifted from the trigger phrases
+ * in the plugin's own skills (`plugins/archcore/skills/*\/SKILL.md`, "When to
+ * use"), so a reader who copies one gets the stage the card describes. Change
+ * a prompt here only against that file, never against another page.
+ *
+ * The third stage has no skill: between plan and review the reader says a
+ * plain sentence and the agent picks the document type. Its sentences follow
+ * the "As you go" section of the product README and the type list of the
+ * `create_document` tool.
  *
  * The four stages run on one piece of work (rate limiting on a public API) so
  * the page reads as a loop rather than a menu of features. Keep the example
@@ -134,18 +139,29 @@ export const CYCLE_STAGES: CycleStage[] = [
     ),
   },
   {
+    // The id stays "document": /how-to-use/#document is a published anchor.
     id: "document",
-    skill: "/archcore:document",
-    title: <Trans>Save the decision</Trans>,
-    prompt: <Trans>Record the decision to use a token bucket in Redis.</Trans>,
-    altPrompt: <Trans>Document the rate limiting module.</Trans>,
+    title: <Trans>Record decisions as you go</Trans>,
+    prompt: (
+      <Trans>
+        We chose a token bucket in Redis over in-memory counters, because Redis
+        is already our shared store.
+      </Trans>
+    ),
+    altPrompt: (
+      <Trans>
+        We have not chosen yet between one limit for every client and a limit
+        per plan.
+      </Trans>
+    ),
     result: (
       <Trans>
-        Your agent saves the choice and its reasoning in an architecture
-        decision record (ADR) and links it to the spec. Future tasks can look up
-        why you chose Redis for rate limiting. Ask it to document a module
-        instead, and it reads the code and writes a spec or a reference
-        document.
+        Say what you settled in a plain sentence, and your agent saves the
+        choice and its reasoning in an architecture decision record (ADR).
+        Future tasks can look up why you chose Redis for rate limiting. Say that
+        a choice is still open, and your agent records a draft proposal (RFC)
+        with the options. The situation selects the document type, so you do not
+        name one.
       </Trans>
     ),
     leaves: (
@@ -166,7 +182,9 @@ export const CYCLE_STAGES: CycleStage[] = [
         <code>code-wrong</code> when the code breaks a requirement,{" "}
         <code>spec-wrong</code> when the document is out of date, and{" "}
         <code>ok</code> when they match. A change with no document still gets
-        checked against the project’s decisions and rules.
+        checked against the project’s decisions and rules. Review also closes
+        what is open: it asks for your verdict on each open proposal and closes
+        the plan when the work is done.
       </Trans>
     ),
     /* The three tokens are the ones the review skill emits and groups by

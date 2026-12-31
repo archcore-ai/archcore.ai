@@ -55,7 +55,7 @@ const TREE: { name: string; depth: 0 | 1; dir?: boolean; open?: boolean }[] = [
  * The layout is an example, labelled as one, per the repository-example rule
  * in .archcore/messaging-alignment.rule.md. The open record runs the same
  * rate-limiting example as the skills section below, so the reader sees the
- * file those four commands leave behind.
+ * file those four steps leave behind.
  */
 export function DocumentsSection() {
   return (

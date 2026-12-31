@@ -29,7 +29,8 @@ export function HowToUseCtaSection({
             </h3>
             <p className="text-sm text-muted-foreground leading-snug">
               <Trans>
-                One loop on a real feature: init, plan, document, review.
+                One loop on a real feature: set up, plan, record decisions as
+                you go, review.
               </Trans>
             </p>
           </div>

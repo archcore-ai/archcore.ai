@@ -7,7 +7,7 @@ category: "Workflow skills"
 updatedDate: 2026-09-09
 recipe: "superpowers"
 instructions: "superpowers/cooperation.md"
-digest: "1c1dd4f05e87a49e3136650e0f00fe4fa6a189bd8c3692adb3fd7c979d0de7df"
+digest: "d226369a537765854800c981e58aadbd5e98259fec0d519e21af3039a7b7d154"
 source:
   repo: "https://github.com/archcore-ai/archcore"
   path: "AGENTS.md"

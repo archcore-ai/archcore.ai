@@ -2,7 +2,7 @@
 title: "Context Engineering for Claude Code — Archcore"
 heading: "Persistent Project Context for Claude Code"
 description: "Give Claude Code structured project context from Git: specs, architecture decisions, rules, and plans, loaded through MCP and session hooks."
-updatedDate: 2026-10-01
+updatedDate: 2026-12-31
 related:
   - context-engineering
   - project-context
@@ -22,7 +22,7 @@ faq:
 
 Archcore gives Claude Code structured project context from Git: specs, architecture decisions, rules, plans, and project knowledge. Documents are read locally. The [privacy policy](/privacy/) explains installation and update analytics.
 
-*Updated October 1, 2026: The install script now adds the plugin when the Claude Code CLI is on PATH.*
+*Updated December 31, 2026: The plugin has three commands. `/archcore:document` is removed in [VERSION REQUIRED]. To record a decision, say it in a plain sentence or pass it to `/archcore:plan`.*
 
 Claude Code is Archcore's **production plugin host**. It gets the full surface: slash commands, skills, gated tracks, guardrails, MCP tools, and session hooks.
 
@@ -111,16 +111,17 @@ archcore mcp install --agent claude-code
 
 `archcore init` does this for you. The [MCP page](/mcp/) covers why a protocol beats a file, and what a context server should expose.
 
-## The four commands
+## The three commands
 
 Everyday work needs none of them. They exist for the explicit cases.
 
 | Command | Use it when |
 | --- | --- |
 | `/archcore:init` | First-time setup on a repository |
-| `/archcore:plan` | An idea needs to become a scoped plan |
-| `/archcore:document` | A decision was made, or a module has no doc |
-| `/archcore:review` | Before merge, to check changes against the docs |
+| `/archcore:plan` | An idea needs to become a scoped plan, or a decision or a module needs a document |
+| `/archcore:review` | Before merge, to check changes against the docs and close what is still open |
+
+Between plan and review you need no command. Say what you decided in a plain sentence, and Claude Code records it. The situation selects the document type.
 
 ## Compared with CLAUDE.md and Claude Code memory
 

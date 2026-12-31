@@ -13,10 +13,10 @@ At the time of this decision the plugin had consolidated to exactly 7 slash comm
 
 ## Decision
 
-The `/plugin` page leads with installation and the four-command loop. The owner requested a lighter page and removal of the outdated demo on 2026-09-09. The owner's follow-up requires the structure of `/how-to-use/` and the Blog/Learn CTA. This revision retains the command sequence within that article structure.
+The `/plugin` page leads with installation and the command list. The list holds three commands since 2026-12-31: `init`, `plan`, and `review` (archcore pull request 62, plugin [VERSION REQUIRED]). The owner requested a lighter page and removal of the outdated demo on 2026-09-09. The owner's follow-up requires the structure of `/how-to-use/` and the Blog/Learn CTA. This revision retains the command sequence within that article structure.
 
 1. The page uses the same article layout as `/how-to-use/`: left-aligned title and introduction, installation with host tabs, command list, host requirements, migration, FAQ, and the shared Blog/Learn closing CTA.
-2. The command list shows `init → plan → document → review` with one concrete outcome per command.
+2. The command list shows `init → plan → review` with one concrete outcome per command. The introduction states that the step between `plan` and `review` needs no command.
 3. The command introduction states that readers can request the same actions in plain language.
 4. Automatic context copy distinguishes delivery on supported hosts from access over MCP.
 5. The page omits the retired demonstration images or abstract problem cards.

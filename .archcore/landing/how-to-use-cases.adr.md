@@ -1,5 +1,5 @@
 ---
-title: "/how-to-use is one init → plan → document → review loop, and the home How-it-works slot is that same loop"
+title: "/how-to-use is one init → plan → as-you-go → review loop, and the home How-it-works slot is that same loop"
 status: accepted
 tags:
   - "install"
@@ -27,11 +27,11 @@ The product's own surfaces supply the unifying frame. The plugin README: "Descri
 One loop, shown on one piece of work, in one place per page.
 
 1. `/how-to-use` is **the claim, the install pair, and four stages**. Nothing else. No picker, no branches, no tabs, no toggle.
-2. The four stages are **`/archcore:init` → `/archcore:plan` → `/archcore:document` → `/archcore:review`**, in that order, numbered.
-3. **Every stage shows the skill and the prompt together.** The slash command in mono at the top of the card; the sentence the reader says under it on the code surface. Showing one without the other misrepresents the product: the sentence works in any MCP-aware agent, the command is the shortcut on the four plugin hosts.
+2. The four stages are **`/archcore:init` → `/archcore:plan` → a plain sentence as you go → `/archcore:review`**, in that order, numbered. The third stage had the command `/archcore:document` until 2026-12-31.
+3. **Every stage with a skill shows the skill and the prompt together.** The third stage has no skill and shows the label "No command" in the same slot. The slash command in mono at the top of the card; the sentence the reader says under it on the code surface. Showing one without the other misrepresents the product: the sentence works in any MCP-aware agent, the command is the shortcut on the four plugin hosts.
 4. **All four stages run on one running example** (rate limiting for a public API), so step 4 visibly reads the documents steps 2 and 3 wrote. Keep the example consistent when editing; a stage that switches subject turns the loop back into a list.
-5. **Every prompt is lifted verbatim from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"), so a reader who copies one gets the stage the card describes. Content changes are checked against that file, never against another landing page.
-6. **The command-free part is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps; a card for it would break the loop it sits inside.
+5. **Every prompt of a stage with a skill is lifted verbatim from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"), so a reader who copies one gets the stage the card describes. Content changes are checked against that file, never against another landing page.
+6. **Automatic context delivery is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps; a card for it would break the loop it sits inside.
 7. **The stage list is always vertical, on both pages.** A four-column grid on the home page wrapped each prompt to four or five lines and destroyed the one thing the section exists to show, which is that the stages run in order.
 8. **The home page's How-it-works slot is this loop.** `HowToUseCycleSection variant="home"` renders under the eyebrow "How it works" at `#how-it-works`, keeping the canonical slot and its anchor. `how-it-works-section.tsx` is deleted, and its two surviving claims (no new service to run; the context lives in the repo and travels with it through Git) moved into the loop's closing line.
 9. **The header carries "How to use" as a plain nav link beside "Docs".** The accent-coloured CTA button and its promoted mobile card are gone: onboarding and reference are two reads of the same depth, and the button was the last element competing with the install block for the eye.
@@ -39,6 +39,10 @@ One loop, shown on one piece of work, in one place per page.
 ## Presentation update — 2026-09-09
 
 The owner requested the article presentation used by the blog. @src/components/pages/how-to-use.tsx now uses the shared article grid, an outline, numbered sections, copyable installation commands, and a compact closing CTA. @src/content/how-to-use/cycle.tsx still supplies the same four stages to the guide and the home loop. The home presentation is unchanged. The old how-to-use-start-section.tsx opener is removed. @scripts/generate-og-image.mts now describes the current loop rather than the retired branching wizard.
+
+## Content update — 2026-12-31
+
+The owner ordered this change for archcore pull request 62 (plugin [VERSION REQUIRED], not released on that date). The plugin removed `/archcore:document` and ships three commands: `init`, `plan`, and `review`. @src/content/how-to-use/cycle.tsx keeps four stages and the layout. The third stage has no command: the reader says a plain sentence, and the agent selects the document type. The stage keeps the id `document`, because `/how-to-use/#document` is a published anchor. @src/content/how-to-use/types.ts makes `skill` optional, and both pages show the label "No command" in the skill slot.
 
 ## Alternatives
 
@@ -56,7 +60,7 @@ The owner requested the article presentation used by the blog. @src/components/p
 - **`header_how_to_use` and `mobile_menu_how_to_use` stop firing.** The header link is a plain nav item now, so it reports `nav_link_clicked` like any other.
 - `landing/how-to-use-interactive-walkthrough.prd.md`, its plan, and its idea are superseded and marked rejected, per the convention in `landing/home-title-category-keyword.adr.md`.
 - The prerendered `/how-to-use` body in `scripts/prerender-routes.mts` carries one paragraph per stage, each naming the command and quoting the prompt, and the `index.html` static body carries the same loop under an "How it works: the loop" H2. Both are what non-JS crawlers read, and neither has a build check.
-- **The loop states product behavior in more detail than any other landing surface**, which makes it the first thing a release falsifies. On any change to the four skills, re-read the "When to use" sections against `cycle.tsx`.
+- **The loop states product behavior in more detail than any other landing surface**, which makes it the first thing a release falsifies. On any change to the three skills, re-read the "When to use" sections against `cycle.tsx`.
 - The install block on `/how-to-use` owns `#install`, because the shared star CTA links there from every page that renders it.
 - The route meta changed twice in one day (`title`, `description`), so the SERP entry for `/how-to-use` changes. The OG variant in `scripts/generate-og-image.mts` still carries the walkthrough wording and is left for a later pass.
 - The English copy went through the `humanizer` pass and the Russian through `humanizer-ru`, per `AGENTS.md`. The Russian keeps the formal «вы», including inside the quoted prompts addressed to an agent.
