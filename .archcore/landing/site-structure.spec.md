@@ -40,7 +40,7 @@ Non-indexable: `/404`, `/install/`, `/og/*`, `sitemap.xml`, `robots.txt`, `llms.
 | 1 | Category H1, two plain sentences, one install path | `hero-section` | `#top`, `#install` |
 | 2 | What you get: three claims, each with its mechanism | `outcomes-section` | `#problem` |
 | 3 | The example `.archcore/` directory | `documents-section` | `#git-native` |
-| 4 | The four things you say: three skills and one plain sentence | `skills-section` | `#how-it-works` |
+| 4 | Three Archcore commands with example prompts | `skills-section` | `#how-it-works` |
 | 5 | Cross-agent support | `agents-section` | `#cross-agent` |
 | 6 | FAQ | `faq-section` | `#faq` |
 | 7 | Closing row | `star-cta-section` | none |

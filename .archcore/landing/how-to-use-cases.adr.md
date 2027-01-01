@@ -1,5 +1,5 @@
 ---
-title: "/how-to-use is one init → plan → as-you-go → review loop, and the home How-it-works slot is that same loop"
+title: "The home page and /how-to-use share the init → plan → review walkthrough"
 status: accepted
 tags:
   - "install"
@@ -26,23 +26,23 @@ The product's own surfaces supply the unifying frame. The plugin README: "Descri
 
 One loop, shown on one piece of work, in one place per page.
 
-1. `/how-to-use` is **the claim, the install pair, and four stages**. Nothing else. No picker, no branches, no tabs, no toggle.
-2. The four stages are **`/archcore:init` → `/archcore:plan` → a plain sentence as you go → `/archcore:review`**, in that order, numbered. The third stage had the command `/archcore:document` until 2026-12-31.
-3. **Every stage with a skill shows the skill and the prompt together.** The third stage has no skill and shows the label "No command" in the same slot. The slash command in mono at the top of the card; the sentence the reader says under it on the code surface. Showing one without the other misrepresents the product: the sentence works in any MCP-aware agent, the command is the shortcut on the four plugin hosts.
-4. **All four stages run on one running example** (rate limiting for a public API), so step 4 visibly reads the documents steps 2 and 3 wrote. Keep the example consistent when editing; a stage that switches subject turns the loop back into a list.
+1. `/how-to-use` is **the claim, the install pair, and three stages**. Nothing else. No picker, no branches, no tabs, no toggle.
+2. Show `/archcore:init`, `/archcore:plan`, and `/archcore:review` in that order.
+3. Show each command with its example prompt. Only commands have rows.
+4. **All three stages run on one running example** (rate limiting for a public API), so step 3 checks the spec from step 2. Keep the example consistent when editing; a stage that switches subject turns the loop back into a list.
 5. **Every prompt of a stage with a skill is lifted verbatim from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"), so a reader who copies one gets the stage the card describes. Content changes are checked against that file, never against another landing page.
-6. **Automatic context delivery is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps; a card for it would break the loop it sits inside.
+6. **Automatic context delivery is stated after the loop, not as a fourth stage.** Hooks bring the applicable spec and ADR to the agent between the three steps; a card for it would break the loop it sits inside.
 7. **The stage list is always vertical, on both pages.** A four-column grid on the home page wrapped each prompt to four or five lines and destroyed the one thing the section exists to show, which is that the stages run in order.
 8. **The home page's How-it-works slot is this loop.** `HowToUseCycleSection variant="home"` renders under the eyebrow "How it works" at `#how-it-works`, keeping the canonical slot and its anchor. `how-it-works-section.tsx` is deleted, and its two surviving claims (no new service to run; the context lives in the repo and travels with it through Git) moved into the loop's closing line.
 9. **The header carries "How to use" as a plain nav link beside "Docs".** The accent-coloured CTA button and its promoted mobile card are gone: onboarding and reference are two reads of the same depth, and the button was the last element competing with the install block for the eye.
 
 ## Presentation update — 2026-09-09
 
-The owner requested the article presentation used by the blog. @src/components/pages/how-to-use.tsx now uses the shared article grid, an outline, numbered sections, copyable installation commands, and a compact closing CTA. @src/content/how-to-use/cycle.tsx still supplies the same four stages to the guide and the home loop. The home presentation is unchanged. The old how-to-use-start-section.tsx opener is removed. @scripts/generate-og-image.mts now describes the current loop rather than the retired branching wizard.
+The owner requested the article presentation used by the blog. @src/components/pages/how-to-use.tsx now uses the shared article grid, an outline, numbered sections, copyable installation commands, and a compact closing CTA. @src/content/how-to-use/cycle.tsx still supplies the same three stages to the guide and the home loop. The home presentation is unchanged. The old how-to-use-start-section.tsx opener is removed. @scripts/generate-og-image.mts now describes the current loop rather than the retired branching wizard.
 
 ## Content update — 2026-12-31
 
-The owner ordered this change for archcore pull request 62 (plugin v0.20.0, released on that date). The plugin removed `/archcore:document` and ships three commands: `init`, `plan`, and `review`. @src/content/how-to-use/cycle.tsx keeps four stages and the layout. The third stage has no command: the reader says a plain sentence, and the agent selects the document type. The stage keeps the id `document`, because `/how-to-use/#document` is a published anchor. @src/content/how-to-use/types.ts makes `skill` optional, and both pages show the label "No command" in the skill slot.
+The plugin removed `/archcore:document` in v0.20.0. On 2027-01-01 the owner removed the replacement row from the walkthrough and command lists. Keep `/how-to-use/#document` as an alias for the plan heading.
 
 ## Alternatives
 

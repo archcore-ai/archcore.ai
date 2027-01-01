@@ -18,7 +18,7 @@ export function LandingPage() {
           The page answers two questions before it explains anything: what this
           is, and what it gives you. The hero carries both in two sentences, the
           outcomes section backs the second one with the mechanism behind each
-          claim, and only then does the page show the folder, the four steps,
+          claim, and only then does the page show the folder, the three steps,
           and the agents that read them.
 
           Two earlier revisions failed the same way. The eight-section version

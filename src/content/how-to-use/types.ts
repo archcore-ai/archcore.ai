@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * One stage of the init → plan → as you go → review cycle.
+ * One stage of the init → plan → review cycle.
  *
  * `skill` and `prompt` sit side by side on purpose: the prompt is what works
  * in any MCP-aware agent, the skill is the shortcut for the same instrument on
@@ -10,19 +10,10 @@ import type { ReactNode } from "react";
  */
 export interface CycleStage {
   id: string;
-  /**
-   * The slash command. Literal, never translated. Absent on the "as you go"
-   * stage, which has no command: the page says so in the same slot.
-   */
-  skill?: string;
+  skill: string;
   title: ReactNode;
   /** The sentence the reader types. Lifted from the skill's own triggers when the stage has a skill. */
   prompt: ReactNode;
-  /**
-   * A second sentence for the same stage in another situation, shown on
-   * `/how-to-use` only.
-   */
-  altPrompt?: ReactNode;
   /** What lands, in one sentence. */
   result: ReactNode;
   /** Extra detail under `result`, shown on `/how-to-use` only. */

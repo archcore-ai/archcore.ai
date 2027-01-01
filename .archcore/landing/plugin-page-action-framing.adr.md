@@ -39,7 +39,7 @@ The owner's next clarification on 2026-09-09 defines Archcore as one product. Th
 ## Consequences
 
 - Abstract architecture pillars are removed from `/plugin`. Any future design work on this page must preserve the command-catalog structure as the primary content.
-- The homepage uses the shared four-stage loop under `landing/how-to-use-cases.adr.md`. Its presentation is independent of the compact plugin command list.
+- The homepage uses the shared three-stage loop under `landing/how-to-use-cases.adr.md`. Its presentation is independent of the compact plugin command list.
 - `messaging-alignment.rule.md` remains the canonical source for copy decisions (hero text, CTA vocabulary, tab labels, and the current command/host matrix). This ADR records the structural rationale only.
 - If the plugin's command surface changes (commands added, renamed, or removed), the Pillars section of `/plugin` must be updated in the same PR as the docs change. `messaging-alignment.rule.md` governs future structural revisions.
 - **This coupling failed once.** The v0.6 → v0.7 consolidation shipped while `/plugin`, all five `/how-to-use` branches, both FAQ components, the prerender bodies, and `index.html` still named the five deleted commands. Nothing in the build catches a command that no longer exists, so the sweep is manual — `messaging-alignment.rule.md` §Enforcement now lists every layer to check.

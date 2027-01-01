@@ -28,7 +28,7 @@ export function HowToUsePage() {
         { id: "install", label: <Trans>Install Archcore</Trans> },
         {
           id: "cycle",
-          label: <Trans>Use Archcore in four steps</Trans>,
+          label: <Trans>Use Archcore in three steps</Trans>,
         },
         ...CYCLE_STAGES.map((stage, index) => ({
           id: stage.id,
@@ -109,13 +109,13 @@ export function HowToUsePage() {
 
       <section id="cycle">
         <h2>
-          <Trans>Use Archcore in four steps</Trans>
+          <Trans>Use Archcore in three steps</Trans>
         </h2>
         <p>
           <Trans>
             A skill is a set of instructions your agent follows for one job.
-            Here, three skills and one plain sentence help you add rate limiting
-            to a public API: a cap on how often clients can call it.
+            Here you’ll use three skills to limit how often clients can call a
+            public API.
           </Trans>
         </p>
         <figure className="my-6 grid gap-2">
@@ -130,37 +130,27 @@ export function HowToUsePage() {
         <p>
           <Trans>
             Ask your agent using the example prompt, or run the slash command
-            shown below. Step 3 has no command: you say it in a plain sentence.
-            The commands work in Claude Code, Cursor, Codex CLI, and Copilot.
-            Other agents access Archcore through MCP.
+            shown below. The commands work in Claude Code, Cursor, Codex CLI,
+            and Copilot. Other agents access Archcore through MCP.
           </Trans>
         </p>
         {CYCLE_STAGES.map((stage, index) => (
           <section id={stage.id} key={stage.id}>
-            <h3>
+            <h3 id={stage.id === "plan" ? "document" : undefined}>
               {index + 1}. {stage.title}
             </h3>
             <p>
-              {stage.skill ? (
-                <code>{stage.skill}</code>
-              ) : (
-                <Trans>No command</Trans>
-              )}
+              <code>{stage.skill}</code>
             </p>
             <blockquote>
               <p>{stage.prompt}</p>
-              {stage.altPrompt && <p>{stage.altPrompt}</p>}
             </blockquote>
             <p>{stage.result}</p>
             {stage.details}
           </section>
         ))}
         <p>
-          <Trans>
-            You do not need all four steps on every change. Each one also works
-            alone: say a decision while you code, or review a branch that had no
-            plan.
-          </Trans>
+          <Trans>You can also review a branch without a plan.</Trans>
         </p>
         <p>
           <Trans>

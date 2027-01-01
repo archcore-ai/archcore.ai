@@ -27,7 +27,7 @@ const VARIANTS: (OgVariant & { output: string })[] = [
     output: "og-image-how-to-use.png",
     headline: ["How to use Archcore."],
     subtitle: productCopy.howToDescription.message,
-    bottomLabel: "init  ·  plan  ·  a plain sentence  ·  review",
+    bottomLabel: "init  ·  plan  ·  review",
   },
 ];
 

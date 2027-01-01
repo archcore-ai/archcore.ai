@@ -4,16 +4,6 @@ import { CYCLE_STAGES } from "@/content/how-to-use";
 import { INTERNAL_LINKS } from "@/lib/links";
 
 /**
- * The loop, as four sentences a reader could type today. Three have a skill;
- * the third, said between plan and review, has no command.
- *
- * Every prompt comes from CYCLE_STAGES, which lifts the prompts of the three
- * skills from their trigger phrases (plugins/archcore/skills/*\/SKILL.md,
- * "When to use"), so a reader who copies one gets the stage described. The
- * list is vertical at every breakpoint and each stage shows its skill, or the
- * "No command" label, with its prompt: both are fixed by
- * .archcore/landing/how-to-use-cases.adr.md.
- *
  * The home page shows `leaves`, one compressed line per stage; /how-to-use
  * shows `result`, the full sentence. Both live in cycle.tsx, so a release
  * cannot update one surface and miss the other.
@@ -22,7 +12,7 @@ export function SkillsSection() {
   return (
     <RailSection
       id="how-it-works"
-      heading={<Trans>Four things you say</Trans>}
+      heading={<Trans>Three Archcore commands</Trans>}
       aside={
         <p className="text-sm leading-relaxed text-muted-foreground">
           <a
@@ -37,9 +27,8 @@ export function SkillsSection() {
     >
       <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground">
         <Trans>
-          Plain sentences. Three of them have a slash command as a shortcut.
-          Each one uses what the last one saved, which is why the review at the
-          end knows what the plan and the decision said.
+          Run a command or use the example prompt. Review checks the code
+          against the spec you agreed on during planning.
         </Trans>
       </p>
 
@@ -52,15 +41,9 @@ export function SkillsSection() {
             {/* The command is the anchor of the row, so it carries a surface
                 rather than sitting as dim mono text beside a full-strength
                 sentence. */}
-            {stage.skill ? (
-              <code className="justify-self-start rounded-md border border-border bg-[var(--color-code-bg)] px-2 py-1 font-mono text-[0.8rem] font-semibold text-foreground">
-                {stage.skill}
-              </code>
-            ) : (
-              <span className="justify-self-start rounded-md border border-border px-2 py-1 text-[0.8rem] font-medium text-muted-foreground">
-                <Trans>No command</Trans>
-              </span>
-            )}
+            <code className="justify-self-start rounded-md border border-border bg-[var(--color-code-bg)] px-2 py-1 font-mono text-[0.8rem] font-semibold text-foreground">
+              {stage.skill}
+            </code>
             <div className="min-w-0">
               <p className="text-base leading-snug">
                 <span aria-hidden="true" className="text-muted-foreground/60">

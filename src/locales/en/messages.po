@@ -30,8 +30,12 @@ msgstr "“Turn the database decision in CLAUDE.md into an Archcore ADR.”"
 #~ msgstr "/archcore:init, /archcore:plan, /archcore:document, and /archcore:review. They cover setup, planning, recording decisions, and checking changes. You can also ask in plain language."
 
 #: src/components/sections/plugin-faq-section.tsx:24
-msgid "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes. To record a decision, say it in plain language: that needs no command."
-msgstr "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes. To record a decision, say it in plain language: that needs no command."
+msgid "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes."
+msgstr "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes."
+
+#: src/components/sections/plugin-faq-section.tsx:24
+#~ msgid "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes. To record a decision, say it in plain language: that needs no command."
+#~ msgstr "/archcore:init, /archcore:plan, and /archcore:review. They cover setup, planning, and checking changes. To record a decision, say it in plain language: that needs no command."
 
 #: src/data/recipe-labels.ts:11
 msgid "← All integrations"
@@ -45,7 +49,7 @@ msgstr "← All integrations"
 msgid "<0>/archcore:plan</0> asks only what the repo cannot answer, then writes the spec and the tasks. The package fits the change: a small fix gets no documents, a large initiative gets a PRD and one spec per capability."
 msgstr "<0>/archcore:plan</0> asks only what the repo cannot answer, then writes the spec and the tasks. The package fits the change: a small fix gets no documents, a large initiative gets a PRD and one spec per capability."
 
-#: src/components/sections/outcomes-section.tsx:49
+#: src/components/sections/outcomes-section.tsx:48
 msgid "<0>/archcore:review</0> reads your branch against the spec and the decision record. It returns <1>code-wrong</1> on the file that ignored them, or <2>spec-wrong</2> when the document is the one out of date."
 msgstr "<0>/archcore:review</0> reads your branch against the spec and the decision record. It returns <1>code-wrong</1> on the file that ignored them, or <2>spec-wrong</2> when the document is the one out of date."
 
@@ -133,7 +137,7 @@ msgstr "3. Check in a new session"
 #~ msgid "A .archcore/ directory with templates and config for 19 document types in three layers: vision (PRD, idea, plan, RnD, MRD, BRD, URD, BRS, StRS, SyRS, SRS), knowledge (ADR, RFC, rule, guide, doc, spec), and experience (task-type, CPAT)."
 #~ msgstr "A .archcore/ directory with templates and config for 19 document types in three layers: vision (PRD, idea, plan, RnD, MRD, BRD, URD, BRS, StRS, SyRS, SRS), knowledge (ADR, RFC, rule, guide, doc, spec), and experience (task-type, CPAT)."
 
-#: src/components/sections/outcomes-section.tsx:47
+#: src/components/sections/outcomes-section.tsx:46
 msgid "A broken decision caught before merge"
 msgstr "A broken decision caught before merge"
 
@@ -145,15 +149,15 @@ msgstr "A broken decision caught before merge"
 #~ msgid "A change to a rule is a diff someone approves."
 #~ msgstr "A change to a rule is a diff someone approves."
 
-#: src/content/how-to-use/cycle.tsx:100
+#: src/content/how-to-use/cycle.tsx:95
 msgid "A change to existing behavior"
 msgstr "A change to existing behavior"
 
-#: src/content/how-to-use/cycle.tsx:103
+#: src/content/how-to-use/cycle.tsx:98
 msgid "A check of the covering spec: update the spec, or fix the code"
 msgstr "A check of the covering spec: update the spec, or fix the code"
 
-#: src/content/how-to-use/cycle.tsx:95
+#: src/content/how-to-use/cycle.tsx:90
 msgid "A decision record"
 msgstr "A decision record"
 
@@ -185,7 +189,7 @@ msgstr "A decision record"
 #~ msgid "A platform-sized initiative: an umbrella PRD with one spec per capability."
 #~ msgstr "A platform-sized initiative: an umbrella PRD with one spec per capability."
 
-#: src/content/how-to-use/cycle.tsx:121
+#: src/content/how-to-use/cycle.tsx:116
 msgid "A PRD, one spec per capability, and a plan"
 msgstr "A PRD, one spec per capability, and a plan"
 
@@ -193,7 +197,7 @@ msgstr "A PRD, one spec per capability, and a plan"
 msgid "A research note goes into <0>/archcore:plan</0>, which asks about the edge case and writes a spec, examples, and a plan. The agent builds from them. Before merge, <1>/archcore:review</1> finds the rule the code missed, and the agent fixes it."
 msgstr "A research note goes into <0>/archcore:plan</0>, which asks about the edge case and writes a spec, examples, and a plan. The agent builds from them. Before merge, <1>/archcore:review</1> finds the rule the code missed, and the agent fixes it."
 
-#: src/content/how-to-use/cycle.tsx:92
+#: src/content/how-to-use/cycle.tsx:87
 msgid "A settled choice"
 msgstr "A settled choice"
 
@@ -206,12 +210,12 @@ msgstr "A settled choice"
 #~ msgstr "A short interactive walkthrough that shows when to use the plugin, when to use the CLI, and how to wire context into your AI coding agent, in 3-5 steps."
 
 #: src/components/pages/how-to-use.tsx:115
-#~ msgid "A skill is a set of instructions your agent follows for one job. Here, four skills help you add rate limiting to a public API: a cap on how often clients can call it."
-#~ msgstr "A skill is a set of instructions your agent follows for one job. Here, four skills help you add rate limiting to a public API: a cap on how often clients can call it."
+msgid "A skill is a set of instructions your agent follows for one job. Here you’ll use three skills to limit how often clients can call a public API."
+msgstr "A skill is a set of instructions your agent follows for one job. Here you’ll use three skills to limit how often clients can call a public API."
 
 #: src/components/pages/how-to-use.tsx:115
-msgid "A skill is a set of instructions your agent follows for one job. Here, three skills and one plain sentence help you add rate limiting to a public API: a cap on how often clients can call it."
-msgstr "A skill is a set of instructions your agent follows for one job. Here, three skills and one plain sentence help you add rate limiting to a public API: a cap on how often clients can call it."
+#~ msgid "A skill is a set of instructions your agent follows for one job. Here, four skills help you add rate limiting to a public API: a cap on how often clients can call it."
+#~ msgstr "A skill is a set of instructions your agent follows for one job. Here, four skills help you add rate limiting to a public API: a cap on how often clients can call it."
 
 #: src/components/pages/how-to-use.tsx:105
 #~ msgid "A skill is a workflow your agent follows for a specific job. Here, four skills help you add rate limiting to a public API: a cap on how often clients can call it."
@@ -221,11 +225,11 @@ msgstr "A skill is a set of instructions your agent follows for one job. Here, t
 #~ msgid "A skill is a workflow your agent follows for a specific job. These four connect project setup, planning, decisions, and code review. Each step uses the context saved before it."
 #~ msgstr "A skill is a workflow your agent follows for a specific job. These four connect project setup, planning, decisions, and code review. Each step uses the context saved before it."
 
-#: src/content/how-to-use/cycle.tsx:84
+#: src/content/how-to-use/cycle.tsx:79
 msgid "A small fix"
 msgstr "A small fix"
 
-#: src/content/how-to-use/cycle.tsx:113
+#: src/content/how-to-use/cycle.tsx:108
 msgid "A spec and a plan"
 msgstr "A spec and a plan"
 
@@ -523,7 +527,7 @@ msgstr "Archcore Plugin for AI agents"
 msgid "Archcore recording: an idea becomes a spec and a plan, the agent writes the code, and review catches a missed rule before merge"
 msgstr "Archcore recording: an idea becomes a spec and a plan, the agent writes the code, and review catches a missed rule before merge"
 
-#: src/content/how-to-use/cycle.tsx:65
+#: src/content/how-to-use/cycle.tsx:60
 msgid "Archcore sizes the change from S to XL and picks the documents. You do not choose a template or a size."
 msgstr "Archcore sizes the change from S to XL and picks the documents. You do not choose a template or a size."
 
@@ -563,10 +567,6 @@ msgstr "Architecture, specs, requirements, decisions, rules, plans, and guides l
 #~ msgid "Ask in plain language, or use these four shortcuts in order: init, plan, document, review."
 #~ msgstr "Ask in plain language, or use these four shortcuts in order: init, plan, document, review."
 
-#: src/components/sections/plugin-pillars-section.tsx:34
-msgid "Ask in plain language, or use these three shortcuts in order: init, plan, review. Between plan and review you need no command: say what you decided, and your agent records it."
-msgstr "Ask in plain language, or use these three shortcuts in order: init, plan, review. Between plan and review you need no command: say what you decided, and your agent records it."
-
 #: src/content/how-to-use/install.tsx:260
 #~ msgid "Ask in your agent:"
 #~ msgstr "Ask in your agent:"
@@ -588,12 +588,8 @@ msgstr "Ask in plain language, or use these three shortcuts in order: init, plan
 #~ msgstr "Ask your agent to record a decision as an ADR in Git."
 
 #: src/components/pages/how-to-use.tsx:131
-msgid "Ask your agent using the example prompt, or run the slash command shown below. Step 3 has no command: you say it in a plain sentence. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
-msgstr "Ask your agent using the example prompt, or run the slash command shown below. Step 3 has no command: you say it in a plain sentence. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
-
-#: src/components/pages/how-to-use.tsx:131
-#~ msgid "Ask your agent using the example prompt, or run the slash command shown below. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
-#~ msgstr "Ask your agent using the example prompt, or run the slash command shown below. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
+msgid "Ask your agent using the example prompt, or run the slash command shown below. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
+msgstr "Ask your agent using the example prompt, or run the slash command shown below. The commands work in Claude Code, Cursor, Codex CLI, and Copilot. Other agents access Archcore through MCP."
 
 #: src/content/how-to-use/capture-existing.tsx:119
 #: src/content/how-to-use/capture-existing.tsx:178
@@ -949,7 +945,7 @@ msgstr "Connect your agents"
 #~ msgid "Context auto-injected at session start"
 #~ msgstr "Context auto-injected at session start"
 
-#: src/components/sections/plugin-pillars-section.tsx:50
+#: src/components/sections/plugin-pillars-section.tsx:43
 msgid "Context between commands"
 msgstr "Context between commands"
 
@@ -1116,7 +1112,7 @@ msgstr "Decisions stay and shape the next change"
 #~ msgid "Describe the pipeline, not a path:"
 #~ msgstr "Describe the pipeline, not a path:"
 
-#: src/content/how-to-use/cycle.tsx:30
+#: src/content/how-to-use/cycle.tsx:25
 msgid "Describe the project"
 msgstr "Describe the project"
 
@@ -1440,6 +1436,10 @@ msgstr "Finds and downloads a new release"
 #~ msgid "Flat memory works for one dev. Not a team, not multiple agents, not six months from now."
 #~ msgstr "Flat memory works for one dev. Not a team, not multiple agents, not six months from now."
 
+#: src/components/sections/how-to-use-cta-section.tsx:31
+msgid "Follow one API change from setup through planning and review."
+msgstr "Follow one API change from setup through planning and review."
+
 #: src/components/sections/cli-pillars-section.tsx:23
 #~ msgid "For selected plugin hosts, init also installs the plugin. Cursor requires installation through its Plugins panel."
 #~ msgstr "For selected plugin hosts, init also installs the plugin. Cursor requires installation through its Plugins panel."
@@ -1467,10 +1467,6 @@ msgstr "Finds and downloads a new release"
 #: src/components/sections/how-to-use-cycle-section.tsx:55
 #~ msgid "Four steps on one feature, from an empty repo to a merged branch. Say the sentence or type the shortcut: they do the same thing."
 #~ msgstr "Four steps on one feature, from an empty repo to a merged branch. Say the sentence or type the shortcut: they do the same thing."
-
-#: src/components/sections/skills-section.tsx:25
-msgid "Four things you say"
-msgstr "Four things you say"
 
 #: src/components/sections/plugin-faq-section.tsx:32
 #~ msgid "Four: /archcore:init (first-time setup), /archcore:plan (idea to scoped plan), /archcore:document (record a decision or document existing code), and /archcore:review (check changes and docs against each other). Everyday context needs no command — hooks inject the applicable rules and specs as the agent edits."
@@ -2113,11 +2109,6 @@ msgstr "Moves a plugin installed under an old repository name"
 #~ msgid "Next"
 #~ msgstr "Next"
 
-#: src/components/pages/how-to-use.tsx:147
-#: src/components/sections/skills-section.tsx:61
-msgid "No command"
-msgstr "No command"
-
 #: src/content/how-to-use/use-context.tsx:34
 #~ msgid "No command — just ask for the change:"
 #~ msgstr "No command — just ask for the change:"
@@ -2138,7 +2129,7 @@ msgstr "No command"
 #~ msgid "No command. Your agent saves the choice and its reasoning as an architecture decision record."
 #~ msgstr "No command. Your agent saves the choice and its reasoning as an architecture decision record."
 
-#: src/content/how-to-use/cycle.tsx:87
+#: src/content/how-to-use/cycle.tsx:82
 msgid "No documents"
 msgstr "No documents"
 
@@ -2210,7 +2201,7 @@ msgstr "No. At session start the agent gets a compact index of your documents. F
 #~ msgid "No. The plugin runs on the CLI under the hood, so installing the plugin gets you both. Want just the core context layer? Install the CLI on its own."
 #~ msgstr "No. The plugin runs on the CLI under the hood, so installing the plugin gets you both. Want just the core context layer? Install the CLI on its own."
 
-#: src/components/sections/how-to-use-cta-section.tsx:59
+#: src/components/sections/how-to-use-cta-section.tsx:58
 msgid "Not sure where to start?"
 msgstr "Not sure where to start?"
 
@@ -2378,23 +2369,11 @@ msgstr "One global install covers every project. The plugin registers MCP itself
 #~ msgid "One loop on a real feature: init, plan, document, review."
 #~ msgstr "One loop on a real feature: init, plan, document, review."
 
-#: src/components/sections/how-to-use-cta-section.tsx:31
-msgid "One loop on a real feature: set up, plan, record decisions as you go, review."
-msgstr "One loop on a real feature: set up, plan, record decisions as you go, review."
-
-#: src/components/sections/how-to-use-cta-section.tsx:67
-msgid "One loop through Archcore on a real feature, from init to review. Every step is a sentence you say to your agent, with the file it leaves behind."
-msgstr "One loop through Archcore on a real feature, from init to review. Every step is a sentence you say to your agent, with the file it leaves behind."
-
-#: src/components/pages/how-to-use.tsx:18
-#~ msgid "One loop through Archcore on a real feature: init, plan, document, review. Each step shows the sentence you say to your agent and the slash-command shortcut that does the same thing."
-#~ msgstr "One loop through Archcore on a real feature: init, plan, document, review. Each step shows the sentence you say to your agent and the slash-command shortcut that does the same thing."
-
 #: src/content/how-to-use/install.tsx:132
 #~ msgid "One marketplace command."
 #~ msgstr "One marketplace command."
 
-#: src/content/how-to-use/cycle.tsx:110
+#: src/content/how-to-use/cycle.tsx:105
 msgid "One new capability"
 msgstr "One new capability"
 
@@ -2547,14 +2526,14 @@ msgstr "Per-agent setup"
 #~ msgstr "Plain sentences, or the slash command. Each one uses what the last one saved, which is why the review at the end knows what the plan and the decision said."
 
 #: src/components/sections/skills-section.tsx:39
-msgid "Plain sentences. Three of them have a slash command as a shortcut. Each one uses what the last one saved, which is why the review at the end knows what the plan and the decision said."
-msgstr "Plain sentences. Three of them have a slash command as a shortcut. Each one uses what the last one saved, which is why the review at the end knows what the plan and the decision said."
+#~ msgid "Plain sentences. Three of them have a slash command as a shortcut. Each one uses what the last one saved, which is why the review at the end knows what the plan and the decision said."
+#~ msgstr "Plain sentences. Three of them have a slash command as a shortcut. Each one uses what the last one saved, which is why the review at the end knows what the plan and the decision said."
 
 #: src/content/how-to-use/cases.tsx:150
 #~ msgid "Plan a feature before anyone writes it"
 #~ msgstr "Plan a feature before anyone writes it"
 
-#: src/content/how-to-use/cycle.tsx:50
+#: src/content/how-to-use/cycle.tsx:45
 msgid "Plan rate limiting for the public API."
 msgstr "Plan rate limiting for the public API."
 
@@ -2562,7 +2541,7 @@ msgstr "Plan rate limiting for the public API."
 #~ msgid "Plan the auth redesign."
 #~ msgstr "Plan the auth redesign."
 
-#: src/content/how-to-use/cycle.tsx:49
+#: src/content/how-to-use/cycle.tsx:44
 msgid "Plan the feature"
 msgstr "Plan the feature"
 
@@ -2587,7 +2566,7 @@ msgstr "Plugin"
 #~ msgstr "Plugin = slash commands · CLI = one binary."
 
 #: src/components/sections/plugin-hero-section.tsx:194
-#: src/components/sections/plugin-pillars-section.tsx:66
+#: src/components/sections/plugin-pillars-section.tsx:59
 msgid "Plugin docs"
 msgstr "Plugin docs"
 
@@ -2616,7 +2595,7 @@ msgstr "Plugin FAQ"
 #~ msgid "Plugin or CLI?"
 #~ msgstr "Plugin or CLI?"
 
-#: src/components/sections/plugin-pillars-section.tsx:69
+#: src/components/sections/plugin-pillars-section.tsx:62
 msgid "Plugin repo"
 msgstr "Plugin repo"
 
@@ -2681,7 +2660,7 @@ msgstr "Project documents you can review in Git"
 msgid "Project knowledge becomes files"
 msgstr "Project knowledge becomes files"
 
-#: src/content/how-to-use/cycle.tsx:40
+#: src/content/how-to-use/cycle.tsx:35
 msgid "Proposes documents for the architecture, rules, and key modules. You approve before anything is saved."
 msgstr "Proposes documents for the architecture, rules, and key modules. You approve before anything is saved."
 
@@ -2730,13 +2709,9 @@ msgstr "Read the source"
 #~ msgid "Reads the folder, picks <0>type=spec</0> automatically."
 #~ msgstr "Reads the folder, picks <0>type=spec</0> automatically."
 
-#: src/content/how-to-use/cycle.tsx:91
-#~ msgid "Reads the spec from step 2 and the decision from step 3, then returns a verdict on each finding."
-#~ msgstr "Reads the spec from step 2 and the decision from step 3, then returns a verdict on each finding."
-
-#: src/content/how-to-use/cycle.tsx:195
-msgid "Reads the spec from step 2 and the decision from step 3. Verdict per finding: <0>spec-wrong</0>, <1>code-wrong</1>, or <2>ok</2>."
-msgstr "Reads the spec from step 2 and the decision from step 3. Verdict per finding: <0>spec-wrong</0>, <1>code-wrong</1>, or <2>ok</2>."
+#: src/content/how-to-use/cycle.tsx:157
+msgid "Reads the spec from step 2. Verdict per finding: <0>spec-wrong</0>, <1>code-wrong</1>, or <2>ok</2>."
+msgstr "Reads the spec from step 2. Verdict per finding: <0>spec-wrong</0>, <1>code-wrong</1>, or <2>ok</2>."
 
 #: src/components/sections/star-cta-section.tsx:93
 #~ msgid "Ready to try? Install now"
@@ -2781,10 +2756,6 @@ msgstr "Reads the spec from step 2 and the decision from step 3. Verdict per fin
 #: src/components/sections/plugin-pillars-section.tsx:56
 #~ msgid "Record an ADR or RFC, optionally codified as a team rule that auto-applies to every future edit in the same area. Or document a module that only lives in someone's head."
 #~ msgstr "Record an ADR or RFC, optionally codified as a team rule that auto-applies to every future edit in the same area. Or document a module that only lives in someone's head."
-
-#: src/content/how-to-use/cycle.tsx:144
-msgid "Record decisions as you go"
-msgstr "Record decisions as you go"
 
 #: src/content/how-to-use/cycle.tsx:140
 #~ msgid "Record the decision to use a token bucket in Redis."
@@ -2870,7 +2841,7 @@ msgstr "Request"
 #~ msgid "Reuses the existing middleware pattern"
 #~ msgstr "Reuses the existing middleware pattern"
 
-#: src/content/how-to-use/cycle.tsx:177
+#: src/content/how-to-use/cycle.tsx:140
 msgid "Review my branch before merge."
 msgstr "Review my branch before merge."
 
@@ -2886,7 +2857,7 @@ msgstr "Review my branch before merge."
 #~ msgid "Review the branch against your recorded rules and decisions, in both directions: code that broke a doc, and docs the code left behind."
 #~ msgstr "Review the branch against your recorded rules and decisions, in both directions: code that broke a doc, and docs the code left behind."
 
-#: src/content/how-to-use/cycle.tsx:176
+#: src/content/how-to-use/cycle.tsx:139
 msgid "Review the code"
 msgstr "Review the code"
 
@@ -2902,13 +2873,17 @@ msgstr "Review the code"
 #~ msgid "Reviews the branch both ways: code that broke a document, and documents the code left behind."
 #~ msgstr "Reviews the branch both ways: code that broke a document, and documents the code left behind."
 
-#: src/content/how-to-use/cycle.tsx:127
+#: src/content/how-to-use/cycle.tsx:122
 msgid "Risk raises the size. A security requirement adds a formal requirements chain, and a data migration adds a migration runbook."
 msgstr "Risk raises the size. A security requirement adds a formal requirements chain, and a data migration adds a migration runbook."
 
 #: src/components/sections/migration-section.tsx:33
 #~ msgid "Rules and decisions"
 #~ msgstr "Rules and decisions"
+
+#: src/components/sections/skills-section.tsx:29
+msgid "Run a command or use the example prompt. Review checks the code against the spec you agreed on during planning."
+msgstr "Run a command or use the example prompt. Review checks the code against the spec you agreed on during planning."
 
 #: src/components/sections/plugin-hosts-section.tsx:28
 msgid "Run archcore init --agent copilot in each project to connect MCP. VS Code agent mode does not load this plugin."
@@ -3005,26 +2980,14 @@ msgstr "Runs only for those installs"
 #~ msgid "Save the decision"
 #~ msgstr "Save the decision"
 
-#: src/content/how-to-use/cycle.tsx:168
-msgid "Saves the choice and its reasoning as an architecture decision record."
-msgstr "Saves the choice and its reasoning as an architecture decision record."
-
 #: src/content/how-to-use/capture-existing.tsx:159
 #~ msgid "Say \"make this our team standard\" and the decision track offers a <0>spec → rule → guide</0> continuation cascade."
 #~ msgstr "Say \"make this our team standard\" and the decision track offers a <0>spec → rule → guide</0> continuation cascade."
-
-#: src/components/sections/outcomes-section.tsx:38
-msgid "Say the decision in one sentence, with no command, and your agent writes the decision record in <0>.archcore/</0>. The next session and the next agent read it from the same folder."
-msgstr "Say the decision in one sentence, with no command, and your agent writes the decision record in <0>.archcore/</0>. The next session and the next agent read it from the same folder."
 
 #: src/components/pages/how-to-use.tsx:64
 #: src/components/sections/how-to-use-cycle-section.tsx:60
 #~ msgid "Say the sentence, or type the shortcut. The sentence works in any MCP-aware agent; the shortcut is the same thing on Claude Code, Cursor, Codex CLI, and Copilot."
 #~ msgstr "Say the sentence, or type the shortcut. The sentence works in any MCP-aware agent; the shortcut is the same thing on Claude Code, Cursor, Codex CLI, and Copilot."
-
-#: src/content/how-to-use/cycle.tsx:158
-msgid "Say what you settled in a plain sentence, and your agent saves the choice and its reasoning in an architecture decision record (ADR). Future tasks can look up why you chose Redis for rate limiting. Say that a choice is still open, and your agent records a draft proposal (RFC) with the options. The situation selects the document type, so you do not name one."
-msgstr "Say what you settled in a plain sentence, and your agent saves the choice and its reasoning in an architecture decision record (ADR). Future tasks can look up why you chose Redis for rate limiting. Say that a choice is still open, and your agent records a draft proposal (RFC) with the options. The situation selects the document type, so you do not name one."
 
 #: src/components/sections/how-to-use-cases-section.tsx:40
 #~ msgid "Say what you want. Archcore writes it down."
@@ -3067,16 +3030,20 @@ msgstr "See an example →"
 msgid "See benefits and limits →"
 msgstr "See benefits and limits →"
 
-#: src/components/sections/how-to-use-cta-section.tsx:91
+#: src/components/sections/how-to-use-cta-section.tsx:89
 msgid "See how Archcore is used"
 msgstr "See how Archcore is used"
 
 #: src/components/closing-cta.tsx:10
-#: src/components/sections/how-to-use-cta-section.tsx:38
-#: src/components/sections/how-to-use-cta-section.tsx:76
+#: src/components/sections/how-to-use-cta-section.tsx:37
+#: src/components/sections/how-to-use-cta-section.tsx:74
 #: src/data/navigation.ts:59
 msgid "See how it works"
 msgstr "See how it works"
+
+#: src/components/sections/how-to-use-cta-section.tsx:66
+msgid "See how to plan rate limits for a public API and check the code against the spec."
+msgstr "See how to plan rate limits for a public API and check the code against the spec."
 
 #: src/components/sections/how-to-use-cta-section.tsx:28
 msgid "See how to use Archcore, from init to review."
@@ -3110,11 +3077,11 @@ msgstr "See how to use Archcore, from init to review."
 #~ msgid "See the plugin"
 #~ msgstr "See the plugin"
 
-#: src/components/sections/skills-section.tsx:33
+#: src/components/sections/skills-section.tsx:23
 msgid "See the skills in action"
 msgstr "See the skills in action"
 
-#: src/components/sections/how-to-use-cta-section.tsx:63
+#: src/components/sections/how-to-use-cta-section.tsx:62
 msgid "See what it looks like before you install it."
 msgstr "See what it looks like before you install it."
 
@@ -3134,7 +3101,7 @@ msgstr "Sends one event per update attempt"
 #~ msgid "Session hooks load the rules and ADRs for what you're touching."
 #~ msgstr "Session hooks load the rules and ADRs for what you're touching."
 
-#: src/components/sections/plugin-pillars-section.tsx:53
+#: src/components/sections/plugin-pillars-section.tsx:46
 msgid "Session hooks provide a recap of project decisions and work in progress. On hosts with pre-write hooks, applicable rules and specs arrive before edits. Other hosts read project context through MCP."
 msgstr "Session hooks provide a recap of project decisions and work in progress. On hosts with pre-write hooks, applicable rules and specs arrive before edits. Other hosts read project context through MCP."
 
@@ -3142,7 +3109,7 @@ msgstr "Session hooks provide a recap of project decisions and work in progress.
 #~ msgid "Set up .archcore/ in your repo"
 #~ msgstr "Set up .archcore/ in your repo"
 
-#: src/content/how-to-use/cycle.tsx:31
+#: src/content/how-to-use/cycle.tsx:26
 msgid "Set up Archcore in this repo."
 msgstr "Set up Archcore in this repo."
 
@@ -3155,7 +3122,7 @@ msgstr "Set up Archcore in this repo."
 msgid "Setting up a specific agent?"
 msgstr "Setting up a specific agent?"
 
-#: src/content/how-to-use/cycle.tsx:118
+#: src/content/how-to-use/cycle.tsx:113
 msgid "Several capabilities"
 msgstr "Several capabilities"
 
@@ -3191,7 +3158,7 @@ msgstr "Show full instructions ↓"
 #~ msgid "Six things people run it for."
 #~ msgstr "Six things people run it for."
 
-#: src/content/how-to-use/cycle.tsx:135
+#: src/content/how-to-use/cycle.tsx:130
 msgid "Sizes the change first. Here that means a spec for how rate limiting must behave and a plan that breaks the work into tasks."
 msgstr "Sizes the change first. Here that means a spec for how rate limiting must behave and a plan that breaks the work into tasks."
 
@@ -3548,7 +3515,7 @@ msgstr "The binaries have no Apple or Microsoft signature. Your system can warn 
 #~ msgid "The cascade pauses at each gate. You can edit the draft in your editor before accepting and moving on."
 #~ msgstr "The cascade pauses at each gate. You can edit the draft in your editor before accepting and moving on."
 
-#: src/content/how-to-use/cycle.tsx:74
+#: src/content/how-to-use/cycle.tsx:69
 msgid "The change"
 msgstr "The change"
 
@@ -3702,7 +3669,7 @@ msgstr "The instructions ask your agent to:"
 #~ msgid "The new file lands in <0>.archcore/</0> with frontmatter already filled."
 #~ msgstr "The new file lands in <0>.archcore/</0> with frontmatter already filled."
 
-#: src/components/pages/how-to-use.tsx:174
+#: src/components/pages/how-to-use.tsx:164
 msgid "The next feature starts with the context you have already saved. Your specs and decisions stay in Git alongside the code."
 msgstr "The next feature starts with the context you have already saved. Your specs and decisions stay in Git alongside the code."
 
@@ -3880,10 +3847,6 @@ msgstr "Then run archcore mcp install --agent cursor in your project folder to c
 msgid "This revision is not published yet."
 msgstr "This revision is not published yet."
 
-#: src/content/how-to-use/cycle.tsx:158
-#~ msgid "This step has no command. Say what you settled in a plain sentence, and your agent saves the choice and its reasoning in an architecture decision record (ADR). Future tasks can look up why you chose Redis for rate limiting. Say that a choice is still open, and your agent records a draft proposal (RFC) with the options. The situation selects the document type, so you do not name one."
-#~ msgstr "This step has no command. Say what you settled in a plain sentence, and your agent saves the choice and its reasoning in an architecture decision record (ADR). Future tasks can look up why you chose Redis for rate limiting. Say that a choice is still open, and your agent records a draft proposal (RFC) with the options. The situation selects the document type, so you do not name one."
-
 #: src/content/how-to-use/quick-start.tsx:128
 #~ msgid "Three <0>create_document</0> calls via MCP — one ADR, one rule, one guide."
 #~ msgstr "Three <0>create_document</0> calls via MCP — one ADR, one rule, one guide."
@@ -3891,6 +3854,10 @@ msgstr "This revision is not published yet."
 #: src/content/how-to-use/quick-start.tsx:128
 #~ msgid "Three <0>create_document</0> calls via MCP: one ADR, one rule, one guide."
 #~ msgstr "Three <0>create_document</0> calls via MCP: one ADR, one rule, one guide."
+
+#: src/components/sections/skills-section.tsx:15
+msgid "Three Archcore commands"
+msgstr "Three Archcore commands"
 
 #: src/components/sections/plugin-hosts-section.tsx:61
 #~ msgid "Three hosts today. Any MCP agent through the CLI."
@@ -3978,8 +3945,8 @@ msgstr "Update or disconnect"
 
 #: src/components/pages/how-to-use.tsx:31
 #: src/components/pages/how-to-use.tsx:112
-msgid "Use Archcore in four steps"
-msgstr "Use Archcore in four steps"
+msgid "Use Archcore in three steps"
+msgstr "Use Archcore in three steps"
 
 #: src/data/recipe-labels.ts:59
 msgid "Use Archcore with the tools you already run, or make it part of your own agent setup."
@@ -4076,14 +4043,6 @@ msgstr "View on GitHub →"
 #~ msgid "Want a different shape? Ask for <0>type=doc</0> (reference material) or <1>type=guide</1> (how-to) instead."
 #~ msgstr "Want a different shape? Ask for <0>type=doc</0> (reference material) or <1>type=guide</1> (how-to) instead."
 
-#: src/content/how-to-use/cycle.tsx:146
-msgid "We chose a token bucket in Redis over in-memory counters, because Redis is already our shared store."
-msgstr "We chose a token bucket in Redis over in-memory counters, because Redis is already our shared store."
-
-#: src/content/how-to-use/cycle.tsx:152
-msgid "We have not chosen yet between one limit for every client and a limit per plan."
-msgstr "We have not chosen yet between one limit for every client and a limit per plan."
-
 #: src/components/sections/cli-pillars-section.tsx:60
 #~ msgid "What archcore init does"
 #~ msgstr "What archcore init does"
@@ -4113,7 +4072,7 @@ msgstr "What it connects to"
 #~ msgid "What it must do"
 #~ msgstr "What it must do"
 
-#: src/content/how-to-use/cycle.tsx:77
+#: src/content/how-to-use/cycle.tsx:72
 msgid "What plan prepares"
 msgstr "What plan prepares"
 
@@ -4159,7 +4118,7 @@ msgstr "What we do not cover yet"
 #~ msgid "What you do with it"
 #~ msgstr "What you do with it"
 
-#: src/components/sections/outcomes-section.tsx:64
+#: src/components/sections/outcomes-section.tsx:63
 msgid "What you get"
 msgstr "What you get"
 
@@ -4219,7 +4178,7 @@ msgstr "Which AI agents does the CLI support?"
 #~ msgid "Which platform?"
 #~ msgstr "Which platform?"
 
-#: src/components/pages/how-to-use.tsx:166
+#: src/components/pages/how-to-use.tsx:156
 msgid "While you code, supported hooks bring relevant specs and decisions to your agent. At the start of a session, they provide a recap of decisions and work in progress. Other agents can read the same documents through MCP."
 msgstr "While you code, supported hooks bring relevant specs and decisions to your agent. At the start of a session, they provide a recap of decisions and work in progress. Other agents can read the same documents through MCP."
 
@@ -4455,6 +4414,10 @@ msgstr "Yes. The plugin calls archcore from your PATH; it does not download the 
 #~ msgid "You"
 #~ msgstr "You"
 
+#: src/components/pages/how-to-use.tsx:153
+msgid "You can also review a branch without a plan."
+msgstr "You can also review a branch without a plan."
+
 #: src/components/sections/plugin-problem-section.tsx:20
 #~ msgid "You copy-paste the same architecture rules into every new conversation. The agent forgets the moment it ends."
 #~ msgstr "You copy-paste the same architecture rules into every new conversation. The agent forgets the moment it ends."
@@ -4466,10 +4429,6 @@ msgstr "Yes. The plugin calls archcore from your PATH; it does not download the 
 #: src/components/pages/how-to-use.tsx:154
 #~ msgid "You do not need all four on every change. Each command also works alone: record a decision while you code, or review a branch that had no plan."
 #~ msgstr "You do not need all four on every change. Each command also works alone: record a decision while you code, or review a branch that had no plan."
-
-#: src/components/pages/how-to-use.tsx:159
-msgid "You do not need all four steps on every change. Each one also works alone: say a decision while you code, or review a branch that had no plan."
-msgstr "You do not need all four steps on every change. Each one also works alone: say a decision while you code, or review a branch that had no plan."
 
 #: src/components/sections/migration-section.tsx:64
 #~ msgid "You don't start over."
@@ -4555,31 +4514,27 @@ msgstr "You do not need all four steps on every change. Each one also works alon
 #~ msgid "You've landed a decision, a rule, and a guide in under five minutes. Pick one of these to keep the loop going."
 #~ msgstr "You've landed a decision, a rule, and a guide in under five minutes. Pick one of these to keep the loop going."
 
-#: src/content/how-to-use/cycle.tsx:163
-#~ msgid "Your agent checks the code changes against the spec from step 2 and the decision from step 3. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules."
-#~ msgstr "Your agent checks the code changes against the spec from step 2 and the decision from step 3. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules."
-
-#: src/content/how-to-use/cycle.tsx:179
-msgid "Your agent checks the code changes against the spec from step 2 and the decision from step 3. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules. Review also closes what is open: it asks for your verdict on each open proposal and closes the plan when the work is done."
-msgstr "Your agent checks the code changes against the spec from step 2 and the decision from step 3. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules. Review also closes what is open: it asks for your verdict on each open proposal and closes the plan when the work is done."
-
-#: src/content/how-to-use/cycle.tsx:84
-#~ msgid "Your agent checks the code changes against the spec from step 2 and the decision from step 3. It flags code that breaks a requirement and documents that no longer match the code."
-#~ msgstr "Your agent checks the code changes against the spec from step 2 and the decision from step 3. It flags code that breaks a requirement and documents that no longer match the code."
+#: src/content/how-to-use/cycle.tsx:142
+msgid "Your agent checks the code changes against the spec from step 2. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules. Review also closes what is open: it asks for your verdict on each open proposal and closes the plan when the work is done."
+msgstr "Your agent checks the code changes against the spec from step 2. Each finding gets one verdict: <0>code-wrong</0> when the code breaks a requirement, <1>spec-wrong</1> when the document is out of date, and <2>ok</2> when they match. A change with no document still gets checked against the project’s decisions and rules. Review also closes what is open: it asks for your verdict on each open proposal and closes the plan when the work is done."
 
 #: src/components/sections/plugin-problem-section.tsx:52
 #~ msgid "Your agent forgets the rules every session."
 #~ msgstr "Your agent forgets the rules every session."
 
+#: src/components/sections/outcomes-section.tsx:38
+msgid "Your agent reads the decisions saved in <0>.archcore/</0> when it plans the next change."
+msgstr "Your agent reads the decisions saved in <0>.archcore/</0> when it plans the next change."
+
 #: src/content/how-to-use/cycle.tsx:28
 #~ msgid "Your agent reads the project and proposes a stack rule, a run guide, an architecture overview, and a spec for each module that changes most. One preview, and nothing is written until you confirm."
 #~ msgstr "Your agent reads the project and proposes a stack rule, a run guide, an architecture overview, and a spec for each module that changes most. One preview, and nothing is written until you confirm."
 
-#: src/content/how-to-use/cycle.tsx:33
+#: src/content/how-to-use/cycle.tsx:28
 msgid "Your agent reads the repository and proposes documents describing its architecture, rules, and key modules. You review the proposal before Archcore saves it in .archcore/."
 msgstr "Your agent reads the repository and proposes documents describing its architecture, rules, and key modules. You review the proposal before Archcore saves it in .archcore/."
 
-#: src/content/how-to-use/cycle.tsx:52
+#: src/content/how-to-use/cycle.tsx:47
 msgid "Your agent reads the repository and the existing documents first, then asks you only what it cannot find there. It writes a spec for how rate limiting must behave and a plan with tasks mapped to files. A user-facing change also gets examples of the cases that matter."
 msgstr "Your agent reads the repository and the existing documents first, then asks you only what it cannot find there. It writes a spec for how rate limiting must behave and a plan with tasks mapped to files. A user-facing change also gets examples of the cases that matter."
 

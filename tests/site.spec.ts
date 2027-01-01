@@ -705,12 +705,12 @@ test("how-to guide keeps its article layout, install actions and translated outl
   await page.goto("/how-to-use/?lang=en");
   await expect(page.locator("main > article.article")).toBeVisible();
   await expect(page.locator(".hero-section")).toHaveCount(0);
-  await expect(page.locator("#cycle h3")).toHaveCount(4);
+  await expect(page.locator("#cycle h3")).toHaveCount(3);
   expect(
     await page
       .locator("#cycle section")
       .evaluateAll((nodes) => nodes.map((node) => node.id))
-  ).toEqual(["init", "plan", "document", "review"]);
+  ).toEqual(["init", "plan", "review"]);
   const copy = page
     .locator("#install")
     .getByRole("button", { name: "Copy command" });

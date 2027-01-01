@@ -30,13 +30,6 @@ export function PluginPillarsSection() {
       <h2>
         <Trans>What the plugin adds</Trans>
       </h2>
-      <p>
-        <Trans>
-          Ask in plain language, or use these three shortcuts in order: init,
-          plan, review. Between plan and review you need no command: say what
-          you decided, and your agent records it.
-        </Trans>
-      </p>
       <ol>
         {commands.map((row) => (
           <li key={row.command}>

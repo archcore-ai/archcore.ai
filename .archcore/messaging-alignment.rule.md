@@ -32,9 +32,9 @@ The entry-point shorthand slot under the works-with strip is **empty as of 2026-
 Updated 2026-09-16 for plugin v0.9.0 and CLI v0.8.4 (first written 2026-08-07 for v0.7.0). The command set, the third stage of the loop, and the type selection were corrected on 2026-12-31 for archcore pull request 62, released as v0.20.0 on 2026-12-31 (CLI and plugin; the release before it was v0.19.2). These counts and names are load-bearing — every surface that states them must match.
 
 - **The plugin has THREE slash commands:** `/archcore:init`, `/archcore:plan`, `/archcore:review`. `/archcore:document` was removed on 2026-12-31. `/archcore:plan` opens a document: future work, or a present fact the request states (a decision already made, existing code to describe, a finished report, or one external material). `/archcore:review` closes what is open: it checks the branch against the documents, asks the verdict of each open `rfc` and each finished `rnd`, and closes finished plans and drafts. Source of truth: `plugin/README.md` in `archcore-ai/archcore`. The v0.6-era `context`, `capture`, `decide`, `audit`, and `help` commands were removed. `capture` and `decide` folded into `document`, which `plan` and the plain sentence replaced; `audit` folded into `review`; `context` became automatic; `help` was dropped.
-- **The third step has no command.** Between `plan` and `review` the user says a plain sentence ("we decided to use X", "we have not chosen between A and B yet", "this limit comes from that vendor page") and the agent records the document. Copy MUST NOT show a slash command for this step.
+- Command lists MUST contain only actual commands. Do not add a separate row for recording a decision in chat.
 - **The plugin ships no subagent.** The read-only `archcore-auditor` was removed on every host on 2026-12-31. Its coverage check is part of `/archcore:review`. Copy MUST NOT name an Archcore subagent or auditor.
-- **The four steps are a loop, not a menu.** `init` makes the repo legible, `plan` scopes the work, a plain sentence with no command records what was settled, `review` reads the branch against both. Copy that presents them as four independent features loses the argument that makes the product cohere, and copy that presents them out of order breaks it outright.
+- Show setup, planning and review in order. Review checks the implementation against the spec from planning.
 - **Plain English is the primary interface, and the slash command is a shortcut.** The plugin's skills route on natural-language triggers ("Record the decision to use PostgreSQL", "Document the auth module", "Plan the auth redesign", "Review my branch"), and the same instruments are reachable over MCP from any agent. Copy MAY show a slash command as a shortcut; it MUST NOT present the command as the only way in.
 - **Everyday context needs no command.** Hooks inject the applicable rules and specs when the agent edits a file, and each session opens with a recap of what is decided and in progress. Copy MUST NOT tell users to run a command to load context.
 - **Commands take a mode as the first word, not a flag (plugin v0.9.0).** `/archcore:init refresh|domain <slug>` (settings `--depth`, `--scale`; `--mode` became `--scale`), `/archcore:plan sdd|sources|iso|research <topic>`, `/archcore:review drift|deep|closeout|experience`. The plugin README read on 2026-12-31 states that these mode words were retired on 2026-10-16 and are read as topic text; this bullet was corrected on that date only for the removed `document` command. The former flags `--drift`, `--deep`, `--refresh`, and `--domain=` are now read as topic text, so copy that shows them shows a command that no longer does what it says. One external material is filed in plain words, for example `/archcore:plan file <material> as evidence`. Source of truth: `plugins/archcore/commands/*.md` and `skills/*/SKILL.md` argument hints. The `/spec-driven-development/` pillar was corrected on 2026-09-16.
@@ -86,7 +86,7 @@ The owner reaffirmed the single-product framing on 2026-09-09. This replaces the
 9. Host-specific setup instructions MUST distinguish compatibility requirements from choosing a product.
 10. The home page MUST retain one installation path in the hero.
 11. The home page MUST NOT render Plugin / CLI comparison tabs or cards.
-12. The walkthrough MUST retain one init → plan → as-you-go → review loop, whose third step has no command.
+12. The walkthrough MUST retain one init → plan → review loop.
 13. The shared header MUST omit component links.
 14. The footer MUST retain links to both component guides.
 
@@ -111,7 +111,7 @@ Fixed by `landing/home-plain-language-rail.adr.md` (2026-09-12), which supersede
 | 1 | H1, two plain sentences, one install path | `hero-section` | `#top`, `#install` |
 | 2 | What you get, three claims with their mechanism | `outcomes-section` | `#problem` |
 | 3 | The example `.archcore/` directory | `documents-section` | `#git-native` |
-| 4 | The four things you say: three skills and one plain sentence | `skills-section` | `#how-it-works` |
+| 4 | Three Archcore commands with example prompts | `skills-section` | `#how-it-works` |
 | 5 | Cross-agent support | `agents-section` | `#cross-agent` |
 | 6 | FAQ | `faq-section` | `#faq` |
 | 7 | Closing row | `star-cta-section` | none |
@@ -163,20 +163,20 @@ Fixed by `landing/home-plain-language-rail.adr.md` (2026-09-12), which supersede
 
 Per-page OG cards (`scripts/generate-og-image.mts` `VARIANTS`) must mirror these page H1s and subheads. The `/how-to-use` card may shorten the heading to name the loop. The route-meta config in `scripts/prerender-routes.mts` `ROUTES` must mirror the page's `usePageMeta` arguments, and each route's static `body.paragraphs` must state the same claims as the page's visible sections — that body is what non-JS crawlers read.
 
-**The `/how-to-use` OG variant describes the init → plan → plain sentence → review loop.** The image MAY use the shortened heading in @scripts/generate-og-image.mts; its description MUST come from @src/data/product-copy.ts.
+**The `/how-to-use` OG variant describes the init → plan → review loop.** The image MAY use the shortened heading in @scripts/generate-og-image.mts; its description MUST come from @src/data/product-copy.ts.
 
 ### The loop: content contract
 
 Governed by `landing/how-to-use-cases.adr.md`. The loop appears twice: as the whole of `/how-to-use` (after the claim and the install pair) and as the home page's How-it-works slot, which is section 4 as of 2026-08-31. Both render `src/content/how-to-use/cycle.tsx`.
 
-- **The four stages are `init` → `plan` → as you go → `review`, numbered, in that order.** They are a loop, so the order is not a preference. The third stage keeps the id `document`, because `/how-to-use/#document` is a published anchor.
-- **Each stage shows the skill and the prompt together.** The slash command in mono at the top, the sentence under it on the code surface. One without the other misrepresents the product. The third stage has no skill: it shows the label "No command" in the same slot.
+- Number the stages `init`, `plan`, `review` in order. Preserve `/how-to-use/#document` on the plan heading.
+- Show each command and its example prompt together.
 - **The list is vertical on every surface and every breakpoint.** A four-column grid wrapped each prompt to four or five lines and hid the sequence, which is the one thing the section exists to show.
-- **Every prompt of a stage with a skill in `cycle.tsx` is lifted from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"). A reader who copies one must get the stage the card describes. Check content changes against that file, never against another landing page. The sentences of the third stage follow the "As you go" section of the product README and the type list of `create_document`.
-- **All four stages run on one running example** (rate limiting for a public API), so step 4 visibly reads the documents steps 2 and 3 wrote. A stage that switches subject turns the loop back into a feature list. The hero's example `.archcore/` directory lists the documents those stages leave, and the Git tile diffs one of them; keep all three on the same example.
-- **Automatic context delivery is stated after the loop, not as a fifth stage.** Hooks bring the applicable spec and ADR to the agent between the four steps.
+- **Every prompt of a stage with a skill in `cycle.tsx` is lifted from the trigger phrases in the plugin's own skills** (`plugins/archcore/skills/*/SKILL.md`, "When to use"). A reader who copies one must get the stage the card describes. Check content changes against that file, never against another landing page.
+- **All three stages run on one running example** (rate limiting for a public API), so step 3 checks the spec from step 2. A stage that switches subject turns the loop back into a feature list. The hero's example `.archcore/` directory lists the documents those stages leave, and the Git tile diffs one of them; keep all three on the same example.
+- **Automatic context delivery is stated after the loop, not as a fourth stage.** Hooks bring the applicable spec and ADR to the agent during edits.
 - **The home variant names the three review verdicts** (`spec-wrong`, `code-wrong`, `ok`) in its closing copy. The `/how-to-use` variant does not; it closes on the round-again claim instead.
-- **This content states product behavior in more detail than any other landing surface**, so it is the first thing a release falsifies. On any change to the three skills, re-read their "When to use" sections against `cycle.tsx`. Since 2026-08-31 the section sits higher on the home page, so a stale claim here is more visible, not less. Checked against plugin v0.9.0 on 2026-09-16: all four prompts still route to their stage. Checked against archcore pull request 62 on 2026-12-31: the `init`, `plan`, and `review` prompts match their skills, and the third stage has no command.
+- **This content states product behavior in more detail than any other landing surface**, so it is the first thing a release falsifies. On any change to the three skills, re-read their "When to use" sections against `cycle.tsx`. Since 2026-08-31 the section sits higher on the home page, so a stale claim here is more visible, not less.
 
 **Host support has one source on the landing site.** The host matrix in `plugin-hosts-section.tsx` (`/plugin`) is the single place that states which hosts the plugin runs in, and the agent grid in `cli-agents-section.tsx` (`/cli`) is the single place that states which agents the CLI supports. FAQ answers, hero copy, the home cross-agent sentence, the loop intro, and prerender bodies may summarize them but must not contradict them, and a status change updates the landing block, the docs page, and the repo tagline together.
 
@@ -281,7 +281,7 @@ Host support and structured data get their own invariants because both failed si
 
 **Good (a loop stage):** `/archcore:plan` in mono, then "Plan rate limiting for the public API." on the code surface, then the spec and the plan it produces.
 
-**Good (the third stage):** the label "No command", then "We chose a token bucket in Redis over in-memory counters, because Redis is already our shared store." on the code surface, then the ADR the agent records.
+**Good (the third stage):** `/archcore:review` with “Review my branch before merge.”
 
 **Good (component roles):** The CLI sets up Archcore and connects agents. The plugin adds skills that use the CLI and the same project documents.
 
@@ -315,7 +315,7 @@ Host support and structured data get their own invariants because both failed si
 
 **Bad:** The loop stages in a multi-column grid. Four columns wrap every prompt to five lines and lose the sequence, which is the whole claim.
 
-**Bad:** Presenting the four steps as a feature grid with no order — they are `init` → `plan` → a plain sentence → `review`, and `review` reads what the two before it wrote.
+**Bad:** Adding an extra row for a sentence between plan and review.
 
 **Bad:** `/archcore:document` on any surface. The command was removed on 2026-12-31, and a reader who copies it fails.
 
@@ -369,7 +369,7 @@ Host support and structured data get their own invariants because both failed si
 12. Shipping copy MUST NOT make an unqualified "No telemetry" claim.
 13. Analytics descriptions MUST distinguish local project-document storage from installation, update, and website analytics.
 14. Analytics details and opt-out instructions MUST remain consistent with @src/components/pages/privacy.tsx.
-15. References to the how-to page MUST describe the init → plan → as-you-go → review loop.
+15. References to the how-to page MUST describe the init → plan → review loop.
 
 The owner approved these corrections after the site-wide messaging audit on 2026-09-09. The trust strip now says "Open source · Local-first". This replaces its former telemetry claim. The article CTA no longer promises automatic pre-edit delivery to every host. The CLI hero, metadata, and OG image use one description. The plugin's generic description states project-context availability; host-specific sections describe automatic delivery.
 

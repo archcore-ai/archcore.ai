@@ -29,8 +29,7 @@ export function HowToUseCtaSection({
             </h3>
             <p className="text-sm text-muted-foreground leading-snug">
               <Trans>
-                One loop on a real feature: set up, plan, record decisions as
-                you go, review.
+                Follow one API change from setup through planning and review.
               </Trans>
             </p>
           </div>
@@ -65,9 +64,8 @@ export function HowToUseCtaSection({
 
         <p className="text-base md:text-lg leading-relaxed text-muted-foreground max-w-2xl">
           <Trans>
-            One loop through Archcore on a real feature, from init to review.
-            Every step is a sentence you say to your agent, with the file it
-            leaves behind.
+            See how to plan rate limits for a public API and check the code
+            against the spec.
           </Trans>
         </p>
 
